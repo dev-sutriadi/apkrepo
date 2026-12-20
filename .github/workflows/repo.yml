@@ -45,12 +45,11 @@ jobs:
             "alpine:$ALPINE_VER" sh /src/scripts/build-in-alpine.sh
       - name: Verifikasi ARMv6
         run: |
-          sudo apt-get install -y -qq binutils-arm-linux-gnueabihf >/dev/null
           for f in out/main/armhf/*.apk; do
             d=$(mktemp -d); tar xzf "$f" -C "$d" 2>/dev/null
             for b in "$d"/usr/bin/*; do
-              echo "$(basename "$f"): $(arm-linux-gnueabihf-readelf -A "$b" | grep Tag_CPU_arch:)"
-              arm-linux-gnueabihf-readelf -A "$b" | grep -q 'Tag_CPU_arch: v6'
+              echo "$(basename "$f"): $(readelf -A "$b" | grep Tag_CPU_arch:)"
+              readelf -A "$b" | grep -q 'Tag_CPU_arch: v6'
             done
           done
       - name: Susun situs

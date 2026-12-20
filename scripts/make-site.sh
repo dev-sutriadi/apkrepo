@@ -5,6 +5,7 @@ OUT=$1 SITE=$2 VER=$3
 mkdir -p "$SITE/v$VER"
 cp -r "$OUT/main" "$SITE/v$VER/"
 cp keys/*.rsa.pub "$SITE/"
+mkdir -p "$SITE/keys" && cp keys/*.rsa.pub "$SITE/keys/"
 cp CNAME "$SITE/"
 touch "$SITE/.nojekyll"
 KEY=$(basename keys/*.rsa.pub)
