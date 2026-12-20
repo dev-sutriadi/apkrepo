@@ -1,16 +1,16 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rpad
-pkgver=0.1.0_git20261220
+pkgver=0.2.0
 pkgrel=0
-_commit=dfbecf3ec4a75303eb14d28fb3b7f50d85304c15
+_commit=b96a55ccab0525dbcd59fc8d05b41a4252387f59
 pkgdesc="Editor teks ringan untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-text-editor"
 arch="armhf"
 license="custom"
 depends="font-dejavu"
 makedepends="cargo"
-# Tidak ada tes di proyek; "net" diperlukan untuk cargo fetch.
-options="net !check"
+# "net" diperlukan untuk cargo fetch.
+options="net"
 source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-text-editor/archive/$_commit.tar.gz"
 builddir="$srcdir/oldraspi-text-editor-$_commit"
 
@@ -23,10 +23,14 @@ build() {
 	cargo build --frozen --release
 }
 
+check() {
+	cargo test --frozen --release
+}
+
 package() {
 	install -Dm755 target/release/rpad -t "$pkgdir"/usr/bin/
 	install -Dm644 rpad.desktop -t "$pkgdir"/usr/share/applications/
 }
 sha512sums="
-119466c371af05f0425d259eab1a81365894ee2a433233a4ac35c699999d00be7ef1e48b94694159ba1f7a1b00b1a5381bac3139271202d575abd9ab08276f2c  rpad-dfbecf3ec4a75303eb14d28fb3b7f50d85304c15.tar.gz
+891fb8f878c418c1be204435932dd36a30e0c6731a4a6de773be30c249a49f24275a63012f6e0a9e2244e64414151cb4ddaf555cba2b9a781d322b226b0b313f  rpad-b96a55ccab0525dbcd59fc8d05b41a4252387f59.tar.gz
 "
