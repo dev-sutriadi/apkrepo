@@ -1,0 +1,32 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rfm
+pkgver=0.1.0_git20261220
+pkgrel=0
+_commit=bec5e5fb476fe0485ae388cceaac2db251081208
+pkgdesc="Pengelola berkas ringan untuk Raspberry Pi 1 (X11, render CPU)"
+url="https://github.com/dev-sutriadi/oldraspi-fileman"
+arch="armhf"
+license="custom"
+depends="font-dejavu"
+makedepends="cargo"
+# Tidak ada tes di proyek; "net" diperlukan untuk cargo fetch.
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-fileman/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-fileman-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --locked
+}
+
+build() {
+	cargo build --frozen --release
+}
+
+package() {
+	install -Dm755 target/release/rfm -t "$pkgdir"/usr/bin/
+	install -Dm644 rfm.desktop -t "$pkgdir"/usr/share/applications/
+}
+sha512sums="
+3b37ed771da1631ff6e2fc5cbd062d7ca7ef852e20b366714ef0a3d5eb1a8aacc9d5afcb446b4adcc26c65d25f65089dffe3680d1fb2c2c0dbd6da95fbbdfd2b  rfm-bec5e5fb476fe0485ae388cceaac2db251081208.tar.gz
+"
