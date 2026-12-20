@@ -20,7 +20,7 @@ KEY=$(basename keys/*.rsa.pub)
 <pre>sudo wget -O /etc/apk/keys/$KEY https://apkrepo.sutriadi.com/$KEY
 echo https://apkrepo.sutriadi.com/v$VER/main | sudo tee -a /etc/apk/repositories
 sudo apk update
-sudo apk add rfm rpad</pre>
+sudo apk add rfm rpad rsol</pre>
 <h2>Paket</h2><ul>
 HTML
 	for f in "$SITE/v$VER"/main/*/*.apk; do
