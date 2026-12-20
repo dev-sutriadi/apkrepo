@@ -9,6 +9,7 @@ berisi aplikasi ringan yang kita bangun sendiri. Dilayani sebagai situs statis l
 |---|---|---|
 | `rfm` | Pengelola berkas ringan (X11, render CPU) | [oldraspi-fileman](https://github.com/dev-sutriadi/oldraspi-fileman) |
 | `rpad` | Editor teks ringan (X11, render CPU) | [oldraspi-text-editor](https://github.com/dev-sutriadi/oldraspi-text-editor) |
+| `rsol` | Solitaire Klondike & FreeCell (X11, render CPU) | [oldraspi-solitaire](https://github.com/dev-sutriadi/oldraspi-solitaire) |
 
 Paket berikutnya (mis. solitaire dari [oldraspi-solitaire](https://github.com/dev-sutriadi/oldraspi-solitaire))
 menyusul.
@@ -26,7 +27,7 @@ echo https://apkrepo.sutriadi.com/v3.25/main | sudo tee -a /etc/apk/repositories
 
 # 3. Perbarui indeks dan pasang aplikasi
 sudo apk update
-sudo apk add rfm rpad
+sudo apk add rfm rpad rsol
 ```
 
 Ganti `v3.25` dengan versi Alpine di Pi Anda (`cat /etc/alpine-release`) bila repo sudah menyediakan versi itu.
