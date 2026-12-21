@@ -1,7 +1,7 @@
 #!/bin/sh
 # Dijalankan DI DALAM kontainer Alpine armhf (lihat .github/workflows/repo.yml).
 # Membangun setiap main/<paket>/APKBUILD yang belum ada .apk-nya di $OUT,
-# menghapus .apk usang, lalu membuat dan menandatangani APKINDEX.tar.gz.
+# menghapus APK usang, lalu membuat dan menandatangani APKINDEX.tar.gz.
 #
 # Variabel: SRC (checkout repo), OUT (folder hasil, berisi main/<arch>/),
 #           KEYNAME (mis. sutriadi-apkrepo.rsa), APK_PRIVKEY (isi kunci privat PEM).
@@ -54,6 +54,12 @@ for d in "$SRC"/main/*/; do
 	# abuild menaruh hasil di $REPODEST/<nama folder induk>/<arch>, jadi folder induk = "main".
 	w=/home/builder/main/$n
 	rm -rf "$w"; mkdir -p "$w"; cp -r "$d"/. "$w"/; chown -R builder /home/builder/main
+	# Jika recipe menandai checksum SKIP/kosong, hitung checksum arsip sumber
+	# yang dipatok ke commit sebelum build. Ini juga memperbarui APKBUILD sementara.
+	if grep -q 'SKIP' "$w/APKBUILD" || grep -q '^sha512sums=""$' "$w/APKBUILD"; then
+		echo ">> menghitung checksum sumber $n"
+		su builder -c "cd '$w' && abuild checksum"
+	fi
 	su builder -c "cd '$w' && abuild -r"
 done
 
