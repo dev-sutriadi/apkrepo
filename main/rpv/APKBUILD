@@ -1,6 +1,6 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rpv
-pkgver=0.1.0_beta.1
+pkgver=0.1.0_beta1
 pkgrel=0
 _commit=ed35ac0cc8fad3eefc96ee33e930a5b4a10dad88
 pkgdesc="Penampil gambar ringan untuk Raspberry Pi 1 (X11)"
@@ -15,16 +15,16 @@ source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-picvi
 builddir="$srcdir/oldraspi-picviewer-$_commit"
 
 prepare() {
-	default_prepare
-	cargo fetch
+    default_prepare
+    cargo fetch
 }
 
 build() {
-	cargo build --frozen --release
+    cargo build --frozen --release
 }
 
 package() {
-	install -Dm755 target/release/oldraspi-picture-viewer \
-		"$pkgdir"/usr/bin/rpv
+    install -Dm755 target/release/oldraspi-picture-viewer \
+        "$pkgdir"/usr/bin/rpv
 }
 sha512sums=""
