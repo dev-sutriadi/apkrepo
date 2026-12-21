@@ -1,13 +1,13 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rmberry
-pkgver=0.1.0_beta17
+pkgver=0.1.0_beta18
 pkgrel=0
-_commit=eda1fe91a9355f79c518ed9c5fd07c9ff7e70f9b
+_commit=0571158076afa8db0e531a08e008d7877b2850c3
 pkgdesc="Game platformer retro ringan untuk Raspberry Pi 1 (X11, ARMv6)"
 url="https://github.com/dev-sutriadi/oldraspi-marberry"
 arch="armhf"
 license="MIT"
-depends="libx11 libxext libxrandr libxcursor libxinerama libxi"
+depends="libgcc libx11 libxext libxrandr libxcursor libxinerama libxi"
 makedepends="cargo"
 options="net !check"
 source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-marberry/archive/$_commit.tar.gz"
