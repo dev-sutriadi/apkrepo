@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rmberry
-pkgver=0.1.0_beta19
+pkgver=0.1.0_beta20
 pkgrel=0
-_commit=2b4e39456974011bfd6f75f186c5eb06336b98b9
+_commit=e387e33bab5c6c9c0b8e464f124f2da26ce00882
 pkgdesc="Game platformer retro ringan untuk Raspberry Pi 1 (X11, ARMv6)"
 url="https://github.com/dev-sutriadi/oldraspi-marberry"
 arch="armhf"
