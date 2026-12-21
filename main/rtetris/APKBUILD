@@ -1,0 +1,32 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rtetris
+pkgver=0.1.0_alpha1
+pkgrel=0
+_commit=0af54c7a61aa0a594b42c190cd922f707eaaebd5
+pkgdesc="Tetris ringan untuk Raspberry Pi 1 (X11, ARMv6)"
+url="https://github.com/dev-sutriadi/oldraspi-tetris"
+arch="armhf"
+license="MIT"
+# x11rb implements the X11 protocol in Rust; no Xlib runtime dependency.
+makedepends="cargo"
+# Cargo.lock belum disertakan pada sumber alpha; fetch membuat lockfile saat prepare.
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-tetris/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-tetris-$_commit"
+
+prepare() {
+    default_prepare
+    cargo fetch
+}
+
+build() {
+    cargo build --frozen --release
+}
+
+package() {
+    install -Dm755 target/release/oldraspi-tetris \
+        "$pkgdir"/usr/bin/rtetris
+    install -Dm644 oldraspi-tetris.desktop \
+        "$pkgdir"/usr/share/applications/rtetris.desktop
+}
+sha512sums=""
