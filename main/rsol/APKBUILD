@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rsol
-pkgver=0.1.0_git20261220
+pkgver=0.1.0_git20261221
 pkgrel=0
-_commit=62d79116e237bffb2302cf38602bc98d3496e5b3
+_commit=6577503767cceb886e27e597ad506df9fa2694ec
 pkgdesc="Solitaire ringan (Klondike & FreeCell) untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-solitaire"
 arch="armhf"
@@ -14,22 +14,20 @@ source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-solit
 builddir="$srcdir/oldraspi-solitaire-$_commit"
 
 prepare() {
-	default_prepare
-	cargo fetch --locked
+    default_prepare
+    cargo fetch --locked
 }
 
 build() {
-	cargo build --frozen --release
+    cargo build --frozen --release
 }
 
 check() {
-	cargo test --frozen --release
+    cargo test --frozen --release
 }
 
 package() {
-	install -Dm755 target/release/rsol -t "$pkgdir"/usr/bin/
-	install -Dm644 rsol.desktop -t "$pkgdir"/usr/share/applications/
+    install -Dm755 target/release/rsol -t "$pkgdir"/usr/bin/
+    install -Dm644 rsol.desktop -t "$pkgdir"/usr/share/applications/
 }
-sha512sums="
-c791f3f8ad59fb0963a22f8190687eefc6d940d517fdc83a6e50896061b84540d93a2349a69b24e5340b6c6e4c3b7e1ff21ba6ee57a6660ba117a154032ec49c  rsol-62d79116e237bffb2302cf38602bc98d3496e5b3.tar.gz
-"
+sha512sums=""
