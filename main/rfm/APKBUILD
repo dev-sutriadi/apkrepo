@@ -1,15 +1,14 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rfm
 pkgver=0.1.0_git20261221
-pkgrel=0
-_commit=00355aea564000673deddf4b367fbf11296fcd8c
+pkgrel=1
+_commit=666e6833b2223eeb755f7f0b433b8498554378a6
 pkgdesc="Pengelola berkas ringan untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-fileman"
 arch="armhf"
 license="custom"
 depends="font-dejavu xdg-utils"
 makedepends="cargo"
-# Commit sumber dipatok; "net" diperlukan untuk mengambil crate Cargo.
 options="net !check"
 source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-fileman/archive/$_commit.tar.gz"
 builddir="$srcdir/oldraspi-fileman-$_commit"

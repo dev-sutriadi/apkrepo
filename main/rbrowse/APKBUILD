@@ -1,0 +1,29 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rbrowse
+pkgver=0.1.0_git20261221
+pkgrel=0
+_commit=8ae0b75e20840cf88da4099023b3ab0c8942ba38
+pkgdesc="Peramban web ringan untuk Raspberry Pi 1 (X11, render CPU, tanpa JavaScript)"
+url="https://github.com/dev-sutriadi/oldraspi-browser-mini"
+arch="armhf"
+license="MIT"
+depends="ca-certificates font-dejavu"
+makedepends="cargo"
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-browser-mini/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-browser-mini-$_commit"
+
+prepare() {
+    default_prepare
+    cargo fetch --locked
+}
+
+build() {
+    cargo build --frozen --release
+}
+
+package() {
+    install -Dm755 target/release/rbrowse "$pkgdir"/usr/bin/rbrowse
+    install -Dm644 packaging/rbrowse.desktop "$pkgdir"/usr/share/applications/rbrowse.desktop
+}
+sha512sums=""
