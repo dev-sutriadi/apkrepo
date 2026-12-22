@@ -15,11 +15,12 @@ builddir="$srcdir/oldraspi-kalkulator-$_commit"
 
 prepare() {
     default_prepare
-    cargo fetch --locked
+    # Source release belum menyertakan Cargo.lock; biarkan Cargo membuatnya.
+    cargo fetch
 }
 
 build() {
-    cargo build --frozen --release
+    cargo build --release
 }
 
 package() {
