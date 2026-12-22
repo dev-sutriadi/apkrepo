@@ -1,0 +1,30 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rmberry
+pkgver=0.1.0_beta32
+pkgrel=0
+_commit=c65a1a5d926a7e87b625137a85359e48d656868c
+pkgdesc="Game platformer retro ringan untuk Raspberry Pi 1 (X11, ARMv6)"
+url="https://github.com/dev-sutriadi/oldraspi-marberry"
+arch="armhf"
+license="MIT"
+depends="libgcc libx11 libxext libxrandr libxcursor libxinerama libxi"
+makedepends="cargo"
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-marberry/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-marberry-$_commit"
+
+prepare() {
+    default_prepare
+    cargo fetch
+}
+
+build() {
+    cargo build --release --no-default-features --features x11
+}
+
+package() {
+    install -Dm755 target/release/rmberry "$pkgdir"/usr/bin/rmberry
+    install -Dm644 rmberry.desktop "$pkgdir"/usr/share/applications/rmberry.desktop
+}
+
+sha512sums=""
