@@ -1,0 +1,28 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rpi-calculator
+pkgver=0.2.0_rc1
+pkgrel=0
+_commit=17d6adfbeef6fe938885c07f5cb3b4b1c4fe29ba
+pkgdesc="Kalkulator native ringan untuk Raspberry Pi 1 (X11, ARMv6)"
+url="https://github.com/dev-sutriadi/oldraspi-kalkulator"
+arch="armhf"
+license="MIT"
+depends="libx11"
+makedepends="cargo"
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-kalkulator/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-kalkulator-$_commit"
+
+prepare() {
+    default_prepare
+    cargo fetch
+}
+
+build() {
+    cargo build --frozen --release
+}
+
+package() {
+    install -Dm755 target/release/rpi-calculator "$pkgdir"/usr/bin/rpi-calculator
+}
+sha512sums=""
