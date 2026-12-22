@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rfm
-pkgver=0.1.0_git20261221
-pkgrel=1
-_commit=666e6833b2223eeb755f7f0b433b8498554378a6
+pkgver=0.1.0_git20261222
+pkgrel=0
+_commit=b4394be37791cf05f1157583083597c6e85739e0
 pkgdesc="Pengelola berkas ringan untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-fileman"
 arch="armhf"
@@ -14,17 +14,17 @@ source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-filem
 builddir="$srcdir/oldraspi-fileman-$_commit"
 
 prepare() {
-	default_prepare
-	cargo fetch --locked
+    default_prepare
+    cargo fetch --locked
 }
 
 build() {
-	cargo build --frozen --release
+    cargo build --frozen --release
 }
 
 package() {
-	install -Dm755 target/release/rfm -t "$pkgdir"/usr/bin/
-	install -Dm644 rfm.desktop -t "$pkgdir"/usr/share/applications/
+    install -Dm755 target/release/rfm -t "$pkgdir"/usr/bin/
+    install -Dm644 rfm.desktop -t "$pkgdir"/usr/share/applications/
 }
 sha512sums="
 SKIP  rfm-$_commit.tar.gz
