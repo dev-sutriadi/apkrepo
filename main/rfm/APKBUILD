@@ -1,13 +1,13 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rfm
 pkgver=0.1.0_git20261222
-pkgrel=1
+pkgrel=2
 _commit=b4394be37791cf05f1157583083597c6e85739e0
 pkgdesc="Pengelola berkas ringan untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-fileman"
 arch="armhf"
 license="custom"
-depends="font-dejavu xdg-utils"
+depends="font-dejavu xdg-utils rpv"
 makedepends="cargo"
 options="net !check"
 source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-fileman/archive/$_commit.tar.gz"
