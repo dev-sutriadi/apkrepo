@@ -41,8 +41,10 @@ mkdir -p "$DEST"
 chown -R builder "$OUT"
 
 want=""
-for d in "$SRC"/main/*/; do
+# RPV harus dibangun lebih dahulu karena RFM bergantung padanya.
+for d in "$SRC"/main/rpv/ "$SRC"/main/*/; do
 	[ -f "$d/APKBUILD" ] || continue
+	if [ "$d" = "$SRC/main/rpv/" ] && [ "${RPV_DONE:-}" = 1 ]; then continue; fi
 	eval "$(cd "$d" && sh -c '. ./APKBUILD; echo "n=$pkgname v=$pkgver r=$pkgrel"')"
 	f="$n-$v-r$r.apk"
 	want="$want $f"
@@ -61,6 +63,7 @@ for d in "$SRC"/main/*/; do
 		su builder -c "cd '$w' && abuild checksum"
 	fi
 	su builder -c "cd '$w' && abuild -r"
+	[ "$n" = rpv ] && RPV_DONE=1
 done
 
 # Buang paket yang tidak lagi ada APKBUILD-nya (versi lama).
