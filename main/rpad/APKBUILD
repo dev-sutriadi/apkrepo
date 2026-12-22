@@ -1,15 +1,14 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rpad
-pkgver=0.3.0_git20261221
+pkgver=0.3.1
 pkgrel=0
-_commit=d31fb611196df5cdaf900c244f6eeda8767b7084
+_commit=f46d3d1fef397c36e51110bc903455162d9066c5
 pkgdesc="Editor teks ringan untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-text-editor"
 arch="armhf"
 license="custom"
 depends="font-dejavu"
 makedepends="cargo"
-# Cargo mengambil crate dari jaringan; pengujian unit sudah dijalankan pada workflow sumber.
 options="net !check"
 source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-text-editor/archive/$_commit.tar.gz"
 builddir="$srcdir/oldraspi-text-editor-$_commit"
