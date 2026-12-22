@@ -1,7 +1,7 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rpi-calculator
 pkgver=0.2.0_rc1
-pkgrel=0
+pkgrel=1
 _commit=17d6adfbeef6fe938885c07f5cb3b4b1c4fe29ba
 pkgdesc="Kalkulator native ringan untuk Raspberry Pi 1 (X11, ARMv6)"
 url="https://github.com/dev-sutriadi/oldraspi-kalkulator"
@@ -15,7 +15,7 @@ builddir="$srcdir/oldraspi-kalkulator-$_commit"
 
 prepare() {
     default_prepare
-    cargo fetch
+    cargo fetch --locked
 }
 
 build() {
@@ -23,6 +23,17 @@ build() {
 }
 
 package() {
-    install -Dm755 target/release/rpi-calculator "$pkgdir"/usr/bin/rpi-calculator
+    # Nama paket tetap rpi-calculator; command publik diseragamkan menjadi rcalc.
+    install -Dm755 target/release/rpi-calculator "$pkgdir"/usr/bin/rcalc
+    install -d "$pkgdir"/usr/share/applications
+    cat > "$pkgdir"/usr/share/applications/rcalc.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Old Raspi Calculator
+Comment=Kalkulator ringan
+Exec=rcalc
+Terminal=false
+Categories=Utility;Calculator;
+EOF
 }
 sha512sums=""
