@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rpad
-pkgver=0.3.2
+pkgver=0.3.3
 pkgrel=0
-_commit=664e6a3e3a0f9052d58e3de83e096c622a473c6e
+_commit=907a0a4e9a3c784d5a161983056952d3cb3b8700
 pkgdesc="Editor teks ringan untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-text-editor"
 arch="armhf"
