@@ -1,0 +1,30 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rdesk
+pkgver=0.1.0
+pkgrel=0
+_commit=b0169ff8bed914abf47715f109f3b4641ba3211a
+pkgdesc="Taskbar ringan bergaya Windows NT klasik untuk Raspberry Pi 1 (X11, render CPU)"
+url="https://github.com/dev-sutriadi/oldraspi-desktop"
+arch="armhf"
+license="custom"
+depends="font-dejavu icewm xterm"
+makedepends="cargo"
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-desktop/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-desktop-$_commit"
+
+prepare() {
+    default_prepare
+    cargo fetch --locked
+}
+
+build() {
+    cargo build --frozen --release
+}
+
+package() {
+    install -Dm755 target/release/rdesk -t "$pkgdir"/usr/bin/
+    # Skrip shell ditaruh di sbin: workflow memeriksa bahwa semua isi usr/bin adalah ELF ARMv6.
+    install -Dm755 contrib/rdesk-setup -t "$pkgdir"/usr/sbin/
+}
+sha512sums=""
