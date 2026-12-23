@@ -39,3 +39,7 @@ Kunci yang sama juga ada di branch `repo`, berkas [`keys/sutriadi-apkrepo.rsa.pu
   yang membangun paket di Alpine armhf (QEMU), menandatangani `APKINDEX.tar.gz`, lalu menerbitkannya ke GitHub Pages. Kunci privat hanya disimpan sebagai GitHub Secret `APK_PRIVKEY`, tidak pernah di repo.
 
 Tata letak situs: `https://apkrepo.sutriadi.com/v<versi-alpine>/main/armhf/{APKINDEX.tar.gz,*.apk}`.
+
+## Project responsibilities
+
+See [PROJECT-RESPONSIBILITIES.md](PROJECT-RESPONSIBILITIES.md) for this repository's ownership, work boundaries, release requirements, and hand-off rules within the Raspi + Alpine + Rust App ecosystem.
