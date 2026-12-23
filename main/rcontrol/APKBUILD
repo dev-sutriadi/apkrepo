@@ -1,0 +1,29 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rcontrol
+pkgver=0.1.0
+pkgrel=0
+_commit=9dac1255f956e1ebe877b21b476f13439576d400
+pkgdesc="Control Panel ringan bergaya Windows NT untuk Raspberry Pi 1 (X11, render CPU)"
+url="https://github.com/dev-sutriadi/oldraspi-cpanel"
+arch="armhf"
+license="MIT"
+depends="font-dejavu alsa-utils cmd:sudo"
+makedepends="cargo"
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-cpanel/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-cpanel-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --locked
+}
+
+build() {
+	cargo build --frozen --release
+}
+
+package() {
+	install -Dm755 target/release/rcontrol -t "$pkgdir"/usr/bin/
+	install -Dm644 packaging/rcontrol.desktop -t "$pkgdir"/usr/share/applications/
+}
+sha512sums=""
