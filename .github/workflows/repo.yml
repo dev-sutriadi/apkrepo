@@ -1,6 +1,6 @@
-# Membangun paket Alpine armhf (ARMv6, Pi 1) dari main/*/APKBUILD, menandatangani
-# APKINDEX dengan kunci privat dari Secret APK_PRIVKEY, lalu menerbitkan ke GitHub Pages.
-# Tidak ada artefak Actions yang tersisa: artefak "github-pages" dihapus setelah deploy.
+# Membangun paket Alpine armhf (ARMv6, Pi 1), menandatangani APKINDEX,
+# lalu menerbitkan repository ke GitHub Pages.
+# Build dan deploy dipisah agar metadata artefak tersedia sebelum deploy-pages mencari.
 name: repo
 on:
   push:
@@ -10,7 +10,6 @@ permissions:
   contents: read
   pages: write
   id-token: write
-  actions: write
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -18,17 +17,13 @@ env:
   ALPINE_VER: "3.25"
   KEYNAME: sutriadi-apkrepo.rsa
 jobs:
-  build-deploy:
+  build:
     runs-on: ubuntu-24.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-qemu-action@v3
         with: { platforms: arm }
-      # Cache (bukan artefak) berisi .apk yang sudah jadi; paket hanya dibangun ulang
-      # bila pkgver/pkgrel di APKBUILD berubah.
+      # Cache (bukan artefak Pages) berisi .apk yang sudah jadi.
       - uses: actions/cache@v4
         with:
           path: out
@@ -39,9 +34,9 @@ jobs:
           APK_PRIVKEY: ${{ secrets.APK_PRIVKEY }}
         run: |
           mkdir -p out
-          docker run --rm --platform linux/arm/v6 \
-            -v "$PWD":/src:ro -v "$PWD/out":/out \
-            -e APK_PRIVKEY -e KEYNAME -e OUT_UID="$(id -u)" \
+          docker run --rm --platform linux/arm/v6 \\
+            -v "$PWD":/src:ro -v "$PWD/out":/out \\
+            -e APK_PRIVKEY -e KEYNAME -e OUT_UID="$(id -u)" \\
             "alpine:$ALPINE_VER" sh /src/scripts/build-in-alpine.sh
       - name: Verifikasi ARMv6
         run: |
@@ -56,13 +51,16 @@ jobs:
         run: sh scripts/make-site.sh out site "$ALPINE_VER"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
-        with: { path: site, retention-days: 1 }
-      - id: deploy
+        with:
+          path: site
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy-pages.outputs.page_url }}
+    steps:
+      - id: deploy-pages
         uses: actions/deploy-pages@v4
-      - name: Hapus artefak github-pages
-        if: always()
-        env: { GH_TOKEN: '${{ github.token }}' }
-        run: |
-          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[].id'); do
-            gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
-          done
