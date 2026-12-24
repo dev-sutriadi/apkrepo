@@ -1,0 +1,34 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rterm
+pkgver=0.1.0
+pkgrel=0
+_commit=4eb549e0ebd45683f3a4d5244c5d1f2910e84058
+pkgdesc="Terminal bertab berbasis xterm untuk Raspberry Pi 1 (X11)"
+url="https://github.com/dev-sutriadi/oldraspi-terminal"
+arch="armhf"
+license="custom"
+depends="xterm font-dejavu"
+makedepends="cargo"
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-terminal/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-terminal-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --locked
+}
+
+build() {
+	cargo build --frozen --release
+}
+
+package() {
+	install -Dm755 target/release/rterm -t "$pkgdir"/usr/bin/
+	install -Dm644 packaging/rterm.desktop -t "$pkgdir"/usr/share/applications/
+	local s
+	for s in 16 32 48; do
+		install -Dm644 packaging/rterm-$s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${s}x$s/apps/rterm.png
+	done
+}
+sha512sums=""
