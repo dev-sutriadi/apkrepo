@@ -22,6 +22,7 @@ berisi aplikasi ringan yang kita bangun sendiri. Dilayani sebagai situs statis l
 | `rpdf` | Ruztpi PDF: pembaca PDF (perlu repo `community` untuk `mupdf-tools`) | [oldraspi-pdfapp](https://github.com/dev-sutriadi/oldraspi-pdfapp) |
 | `rclock` | Ruztpi Clock: jam, kalender, dan alarm | [oldraspi-clock](https://github.com/dev-sutriadi/oldraspi-clock) |
 | `rapk` | Ruztpi APK Manager: daftar, pasang, dan hapus paket Ruztpi dan Alpine | [oldraspi-apkman](https://github.com/dev-sutriadi/oldraspi-apkman) |
+| `rtask` | Ruztpi Task Manager: pantau CPU/RAM dan tutup aplikasi macet | [oldraspi-taskman](https://github.com/dev-sutriadi/oldraspi-taskman) |
 
 ## Memakai repo ini di Raspberry Pi
 
@@ -36,7 +37,7 @@ echo https://apkrepo.sutriadi.com/v3.25/main | sudo tee -a /etc/apk/repositories
 
 # 3. Perbarui indeks dan pasang aplikasi
 sudo apk update
-sudo apk add rdesk rfm rcalc rcontrol rterm rpad rpv rpaint rbrowse rsol rblocks rmberry rpdf rclock rapk
+sudo apk add rdesk rfm rcalc rcontrol rterm rpad rpv rpaint rbrowse rsol rblocks rmberry rpdf rclock rapk rtask
 ```
 
 Ganti `v3.25` dengan versi Alpine di Pi Anda (`cat /etc/alpine-release`) bila repo sudah menyediakan versi itu.
