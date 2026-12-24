@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rfm
-pkgver=0.2.0
+pkgver=0.4.0
 pkgrel=0
-_commit=82f9e06fe266b55a4c439b490f0fb24d0fd7ca90
+_commit=c1f07be30e2339465b81dc03f1092f1c444968b0
 pkgdesc="Pengelola berkas ringan untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-fileman"
 arch="armhf"
@@ -25,5 +25,9 @@ build() {
 package() {
 	install -Dm755 target/release/rfm -t "$pkgdir"/usr/bin/
 	install -Dm644 rfm.desktop -t "$pkgdir"/usr/share/applications/
+	for n in 16 32 48; do
+		install -Dm644 assets/ruztpi-fileman-$n.png \
+			"$pkgdir"/usr/share/icons/hicolor/${n}x$n/apps/ruztpi-fileman.png
+	done
 }
 sha512sums=""
