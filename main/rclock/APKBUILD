@@ -1,0 +1,35 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rclock
+pkgver=0.1.0
+pkgrel=0
+_commit=d847c0cdee72c4f57ee7e71ab7a68781422f6228
+pkgdesc="Ruztpi Clock: jam, kalender, dan alarm untuk Raspberry Pi 1 (X11)"
+url="https://github.com/dev-sutriadi/oldraspi-clock"
+arch="armhf"
+license="MIT"
+depends="font-dejavu alsa-utils"
+makedepends="cargo"
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-clock/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-clock-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --locked
+}
+
+build() {
+	cargo build --frozen --release
+}
+
+package() {
+	install -Dm755 target/release/rclock -t "$pkgdir"/usr/bin/
+	install -Dm644 packaging/rclock.desktop -t "$pkgdir"/usr/share/applications/
+	for _s in 16 32 48; do
+		install -Dm644 assets/ruztpi-clock-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-clock.png
+	done
+	# Ikon menu Start rdesk (16x16 ARGB).
+	install -Dm644 assets/icon-16.argb "$pkgdir"/usr/share/rdesk/icons/ruztpi-clock.argb
+}
+sha512sums=""
