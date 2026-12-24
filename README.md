@@ -17,7 +17,7 @@ berisi aplikasi ringan yang kita bangun sendiri. Dilayani sebagai situs statis l
 | `rpaint` | Ruztpi Paint: gambar piksel dan screenshot | [oldraspi-paint](https://github.com/dev-sutriadi/oldraspi-paint) |
 | `rbrowse` | Ruztpi Browser | [oldraspi-browser-mini](https://github.com/dev-sutriadi/oldraspi-browser-mini) |
 | `rsol` | Ruztpi Solitaire (Klondike & FreeCell) | [oldraspi-solitaire](https://github.com/dev-sutriadi/oldraspi-solitaire) |
-| `rblocks` | Ruztpi Blocks (sebelumnya `rtetris`) | [oldraspi-tetris](https://github.com/dev-sutriadi/oldraspi-tetris) |
+| `rblocks` | Ruztpi Blocks (sebelumnya `rtetris`) | [oldraspi-blocks](https://github.com/dev-sutriadi/oldraspi-blocks) |
 | `rmberry` | Ruztpi Marberry: game platformer retro | [oldraspi-marberry](https://github.com/dev-sutriadi/oldraspi-marberry) |
 
 ## Memakai repo ini di Raspberry Pi
