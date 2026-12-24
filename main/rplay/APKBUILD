@@ -1,0 +1,35 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rplay
+pkgver=0.1.0
+pkgrel=0
+_commit=062771f2b79648f002e4bf2589c8982e7a6ee206
+pkgdesc="Ruztpi Player: pemutar musik MP3 dan Ogg Vorbis untuk Raspberry Pi 1 (X11)"
+url="https://github.com/dev-sutriadi/oldraspi-mediaplayer"
+arch="armhf"
+license="MIT"
+depends="alsa-utils font-dejavu"
+makedepends="cargo mpg123-dev libvorbis-dev"
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-mediaplayer/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-mediaplayer-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --locked
+}
+
+build() {
+	cargo build --frozen --release
+}
+
+package() {
+	install -Dm755 target/release/rplay "$pkgdir"/usr/bin/rplay
+	install -Dm644 packaging/rplay.desktop "$pkgdir"/usr/share/applications/rplay.desktop
+	for _s in 16 32 48; do
+		install -Dm644 assets/ruztpi-player-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-player.png
+	done
+	# Ikon menu Start rdesk: ARGB 16x16 mentah.
+	install -Dm644 assets/icon-16.argb "$pkgdir"/usr/share/rdesk/icons/ruztpi-player.argb
+}
+sha512sums=""
