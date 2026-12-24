@@ -1,7 +1,7 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rtask
 pkgver=0.1.0
-pkgrel=0
+pkgrel=1
 _commit=11668bc9e37aa4791e29a6dc1554b4d5e456809b
 pkgdesc="Ruztpi Task Manager: pantau CPU/RAM dan tutup aplikasi macet, untuk Raspberry Pi 1 (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-taskman"
@@ -29,5 +29,7 @@ package() {
 		install -Dm644 assets/ruztpi-taskman-$_s.png \
 			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-taskman.png
 	done
+	# Ikon menu Start rdesk (0.5.0 ke atas).
+	install -Dm644 assets/icon-16.argb "$pkgdir"/usr/share/rdesk/icons/ruztpi-taskman.argb
 }
 sha512sums=""
