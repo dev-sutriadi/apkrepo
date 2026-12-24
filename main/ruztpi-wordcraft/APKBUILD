@@ -1,0 +1,43 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=ruztpi-wordcraft
+pkgver=0.10.0
+pkgrel=0
+pkgdesc="Ruztpi WordCraft: pengolah kata bergaya Office 98 untuk Raspberry Pi 1 (X11)"
+url="https://github.com/isutriadi/wordcraft-lite"
+arch="armhf"
+license="(MIT OR Apache-2.0) AND OFL-1.1"
+depends="font-dejavu font-liberation"
+makedepends="libgcc"
+# Biner rilis dipakai apa adanya: sudah diuji di CI dengan pustaka Alpine armhf,
+# sedangkan membangun WordCraft di dalam QEMU memakan waktu berjam-jam.
+options="!check !strip"
+source="$pkgname-$pkgver::https://github.com/isutriadi/wordcraft-lite/releases/download/v$pkgver/wordcraft-lite-armv6-musleabihf
+	ruztpi-wordcraft.desktop
+	ruztpi-wordcraft.argb
+	ruztpi-wordcraft-16.png
+	ruztpi-wordcraft-32.png
+	ruztpi-wordcraft-48.png
+	"
+builddir="$srcdir"
+
+build() {
+	:
+}
+
+package() {
+	install -Dm755 $pkgname-$pkgver "$pkgdir"/usr/bin/ruztpi-wordcraft
+	install -Dm644 ruztpi-wordcraft.desktop -t "$pkgdir"/usr/share/applications/
+	install -Dm644 ruztpi-wordcraft.argb -t "$pkgdir"/usr/share/rdesk/icons/
+	for _s in 16 32 48; do
+		install -Dm644 ruztpi-wordcraft-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-wordcraft.png
+	done
+}
+sha512sums="
+c43b411891a1f338d666a175ad615dd12dedb7b5e6f7a2a1524c61deaa8cc3aa522c95308e91b635daf3cf2369f20555bf779c3ba7db3bf6e1a78a5b09e2b029  ruztpi-wordcraft-0.10.0
+f6f99e55b74e249d29915e70d3093325cccbbbdfdb9fa692d0abe48ae7e1e3594be1f586a350ac0315fd88ad1e6ecbd0f39b0045c5a4a1045fa35fec471da302  ruztpi-wordcraft.desktop
+a810dc232b003fb6fb58cc6bb7d02f20afbe3c2c2e1e512a097420b43a00373c13d39b0fbda077e96b293122091ddc6d0924340d2c70a91c0b179c15d471ecf7  ruztpi-wordcraft.argb
+c48a874ac393130fdb3573891b53ab5695fba621ecd34750a6d82f84c07007120c79493a2c7ef2e6d7b3cf0049b2a119ac4e11f612a8a93261963807d26bbd38  ruztpi-wordcraft-16.png
+2a870fdbad6a33d6692aca202647b2dc626885394cf735bb879bc1e595a16a8a8eebc9c3f0c9560d1b81500bac3519d133298e5cefdd76c7e8036bd9f5568368  ruztpi-wordcraft-32.png
+7b6c48a7d59910d0530e14b23e049e2490ad04fdf9377d8f650b41050b118ab804ac02b8625da09c83e7982f2b850fd781bb52e15c949e41297d4d5bbd3e412e  ruztpi-wordcraft-48.png
+"
