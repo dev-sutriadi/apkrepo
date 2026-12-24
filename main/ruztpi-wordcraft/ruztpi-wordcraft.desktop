@@ -1,10 +1,10 @@
 [Desktop Entry]
 Type=Application
-Name=WordCraft Lite
+Name=Ruztpi WordCraft
 GenericName=Pengolah Kata
 Comment=Pengolah kata bergaya Office 98 untuk Raspberry Pi 1
-Exec=wordcraft-lite %F
-Icon=wordcraft-lite
+Exec=ruztpi-wordcraft %F
+Icon=ruztpi-wordcraft
 Terminal=false
 Categories=Office;WordProcessor;
 MimeType=application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.oasis.opendocument.text;application/rtf;
