@@ -1,0 +1,36 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rpaint
+pkgver=0.1.0
+pkgrel=0
+_commit=2bdc31ab1cc84bb7651ab6ea8e57b574b797b5f9
+pkgdesc="Ruztpi Paint: menggambar piksel dan screenshot untuk Raspberry Pi 1 (X11)"
+url="https://github.com/dev-sutriadi/oldraspi-paint"
+arch="armhf"
+license="MIT"
+depends="font-dejavu"
+makedepends="cargo"
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-paint/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-paint-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --locked
+}
+
+build() {
+	cargo build --frozen --release
+}
+
+package() {
+	install -Dm755 target/release/rpaint "$pkgdir"/usr/bin/rpaint
+	install -Dm644 packaging/rpaint.desktop packaging/rpaint-screenshot.desktop \
+		-t "$pkgdir"/usr/share/applications/
+	for _n in paint screenshot; do
+		for _s in 16 32 48; do
+			install -Dm644 assets/ruztpi-$_n-$_s.png \
+				"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-$_n.png
+		done
+	done
+}
+sha512sums=""
