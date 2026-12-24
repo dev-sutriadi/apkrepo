@@ -24,6 +24,7 @@ berisi aplikasi ringan yang kita bangun sendiri. Dilayani sebagai situs statis l
 | `rapk` | Ruztpi APK Manager: daftar, pasang, dan hapus paket Ruztpi dan Alpine | [oldraspi-apkman](https://github.com/dev-sutriadi/oldraspi-apkman) |
 | `rtask` | Ruztpi Task Manager: pantau CPU/RAM dan tutup aplikasi macet | [oldraspi-taskman](https://github.com/dev-sutriadi/oldraspi-taskman) |
 | `rdisk` | Ruztpi Disk: pasang dan lepas USB dengan aman, lihat sisa ruang | [oldraspi-diskman](https://github.com/dev-sutriadi/oldraspi-diskman) |
+| `rplay` | Ruztpi Player: pemutar musik MP3 dan Ogg | [oldraspi-mediaplayer](https://github.com/dev-sutriadi/oldraspi-mediaplayer) |
 
 ## Memakai repo ini di Raspberry Pi
 
@@ -38,7 +39,7 @@ echo https://apkrepo.sutriadi.com/v3.25/main | sudo tee -a /etc/apk/repositories
 
 # 3. Perbarui indeks dan pasang aplikasi
 sudo apk update
-sudo apk add rdesk rfm rcalc rcontrol rterm rpad rpv rpaint rbrowse rsol rblocks rmberry rpdf rclock rapk rtask rdisk
+sudo apk add rdesk rfm rcalc rcontrol rterm rpad rpv rpaint rbrowse rsol rblocks rmberry rpdf rclock rapk rtask rdisk rplay
 ```
 
 Ganti `v3.25` dengan versi Alpine di Pi Anda (`cat /etc/alpine-release`) bila repo sudah menyediakan versi itu.
