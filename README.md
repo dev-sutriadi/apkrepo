@@ -7,10 +7,18 @@ berisi aplikasi ringan yang kita bangun sendiri. Dilayani sebagai situs statis l
 
 | Paket | Isi | Sumber |
 |---|---|---|
-| `rfm` | Pengelola berkas ringan (X11, render CPU) | [oldraspi-fileman](https://github.com/dev-sutriadi/oldraspi-fileman) |
-| `rpad` | Editor teks ringan (X11, render CPU) | [oldraspi-text-editor](https://github.com/dev-sutriadi/oldraspi-text-editor) |
-| `rsol` | Solitaire Klondike & FreeCell (X11, render CPU) | [oldraspi-solitaire](https://github.com/dev-sutriadi/oldraspi-solitaire) |
-| `rmberry` | Game platformer retro (X11, ARMv6) | [oldraspi-marberry](https://github.com/dev-sutriadi/oldraspi-marberry) |
+| `rdesk` | Ruztpi Desktop: taskbar dan window manager | [oldraspi-desktop](https://github.com/dev-sutriadi/oldraspi-desktop) |
+| `rfm` | Ruztpi File Manager | [oldraspi-fileman](https://github.com/dev-sutriadi/oldraspi-fileman) |
+| `rcalc` | Ruztpi Calculator | [oldraspi-kalkulator](https://github.com/dev-sutriadi/oldraspi-kalkulator) |
+| `rcontrol` | Ruztpi Control Panel | [oldraspi-cpanel](https://github.com/dev-sutriadi/oldraspi-cpanel) |
+| `rterm` | Ruztpi Terminal | [oldraspi-terminal](https://github.com/dev-sutriadi/oldraspi-terminal) |
+| `rpad` | Ruztpi Text Editor | [oldraspi-text-editor](https://github.com/dev-sutriadi/oldraspi-text-editor) |
+| `rpv` | Ruztpi Picture Viewer | [oldraspi-picviewer](https://github.com/dev-sutriadi/oldraspi-picviewer) |
+| `rpaint` | Ruztpi Paint: gambar piksel dan screenshot | [oldraspi-paint](https://github.com/dev-sutriadi/oldraspi-paint) |
+| `rbrowse` | Ruztpi Browser | [oldraspi-browser-mini](https://github.com/dev-sutriadi/oldraspi-browser-mini) |
+| `rsol` | Ruztpi Solitaire (Klondike & FreeCell) | [oldraspi-solitaire](https://github.com/dev-sutriadi/oldraspi-solitaire) |
+| `rblocks` | Ruztpi Blocks (sebelumnya `rtetris`) | [oldraspi-tetris](https://github.com/dev-sutriadi/oldraspi-tetris) |
+| `rmberry` | Ruztpi Marberry: game platformer retro | [oldraspi-marberry](https://github.com/dev-sutriadi/oldraspi-marberry) |
 
 ## Memakai repo ini di Raspberry Pi
 
@@ -25,7 +33,7 @@ echo https://apkrepo.sutriadi.com/v3.25/main | sudo tee -a /etc/apk/repositories
 
 # 3. Perbarui indeks dan pasang aplikasi
 sudo apk update
-sudo apk add rfm rpad rsol rmberry
+sudo apk add rdesk rfm rcalc rcontrol rterm rpad rpv rpaint rbrowse rsol rblocks rmberry
 ```
 
 Ganti `v3.25` dengan versi Alpine di Pi Anda (`cat /etc/alpine-release`) bila repo sudah menyediakan versi itu.
