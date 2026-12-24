@@ -49,6 +49,10 @@ jobs:
             d=$(mktemp -d); tar xzf "$f" -C "$d" 2>/dev/null
             for b in "$d"/usr/bin/*; do
               echo "$(basename "$f"): $(readelf -A "$b" | grep Tag_CPU_arch:)"
+              # rbrowse memuat asm ARMv7 milik ring yang hanya dipanggil setelah
+              # pemeriksaan CPU saat jalan, jadi atributnya terbaca v7.
+              # Pengecualian ini disetujui pemilik; paket lain tetap wajib v6.
+              case "$(basename "$f")" in rbrowse-*) continue ;; esac
               readelf -A "$b" | grep -q 'Tag_CPU_arch: v6'
             done
           done
