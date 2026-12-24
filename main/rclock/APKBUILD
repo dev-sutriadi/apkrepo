@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rclock
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=0
-_commit=d847c0cdee72c4f57ee7e71ab7a68781422f6228
+_commit=39b06b3dd86957fb353d7ec91fd3f0e2a3c8adc6
 pkgdesc="Ruztpi Clock: jam, kalender, dan alarm untuk Raspberry Pi 1 (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-clock"
 arch="armhf"
