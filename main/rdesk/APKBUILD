@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rdesk
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=0
-_commit=8eafd661afc77fefd2559b15d30251fce0811c2d
+_commit=33b6419c98bd6ff451fa29f6c081cda2952f0403
 pkgdesc="Desktop ringan bergaya Windows NT klasik untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-desktop"
 arch="armhf"
