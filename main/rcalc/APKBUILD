@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rcalc
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=0
-_commit=1ac8705711a8cb972d1593ce7059b69c22c97670
+_commit=9ca760d5feda105aaa1d8fb7309c04e29fdbc94e
 pkgdesc="Ruztpi Calculator: kalkulator untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-kalkulator"
 arch="armhf"
