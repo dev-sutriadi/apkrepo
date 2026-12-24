@@ -1,0 +1,35 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rapk
+pkgver=0.1.0
+pkgrel=0
+_commit=7187f5df62650a6d776d3c86c4b95e628466e982
+pkgdesc="Ruztpi APK Manager: pengelola paket apk untuk Raspberry Pi 1 (X11)"
+url="https://github.com/dev-sutriadi/oldraspi-apkman"
+arch="armhf"
+license="MIT"
+depends="font-dejavu cmd:sudo"
+makedepends="cargo"
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-apkman/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-apkman-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --locked
+}
+
+build() {
+	cargo build --frozen --release
+}
+
+package() {
+	install -Dm755 target/release/rapk -t "$pkgdir"/usr/bin/
+	install -Dm644 packaging/rapk.desktop -t "$pkgdir"/usr/share/applications/
+	for _s in 16 32 48; do
+		install -Dm644 assets/ruztpi-apkman-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-apkman.png
+	done
+	# Ikon menu Start rdesk (mulai 0.5.0)
+	install -Dm644 assets/icon-16.argb "$pkgdir"/usr/share/rdesk/icons/ruztpi-apkman.argb
+}
+sha512sums=""
