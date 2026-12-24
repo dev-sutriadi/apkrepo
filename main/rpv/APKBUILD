@@ -1,9 +1,9 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rpv
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=0
-_commit=454908e321274b22b0ac02f739223bfa4c654d17
-pkgdesc="Penampil gambar ringan untuk Raspberry Pi 1 (X11)"
+_commit=72708dd77e53679a9f629f0721ac3b0f9615bc32
+pkgdesc="Ruztpi Picture Viewer: penampil gambar ringan untuk Raspberry Pi 1 (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-picviewer"
 arch="armhf"
 license="MIT"
@@ -26,5 +26,9 @@ package() {
     install -Dm755 target/release/oldraspi-picture-viewer \
         "$pkgdir"/usr/bin/rpv
     install -Dm644 packaging/rpv.desktop -t "$pkgdir"/usr/share/applications/
+	for _s in 16 32 48; do
+		install -Dm644 assets/ruztpi-picview-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-picview.png
+	done
 }
 sha512sums=""

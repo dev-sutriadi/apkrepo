@@ -1,0 +1,35 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rblocks
+pkgver=0.2.0
+pkgrel=0
+_commit=7eac3d5b06301a4587bcbce19d73c18839634d28
+pkgdesc="Ruztpi Blocks: game balok jatuh ringan untuk Raspberry Pi 1 (X11, ARMv6)"
+url="https://github.com/dev-sutriadi/oldraspi-tetris"
+arch="armhf"
+license="MIT"
+# Sebelum 0.2.0 paket ini bernama rtetris; apk upgrade menggantinya.
+provides="rtetris=$pkgver-r$pkgrel"
+replaces="rtetris"
+makedepends="cargo"
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-tetris/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-tetris-$_commit"
+
+prepare() {
+    default_prepare
+    cargo fetch
+}
+
+build() {
+    cargo build --frozen --release
+}
+
+package() {
+    install -Dm755 target/release/rblocks "$pkgdir"/usr/bin/rblocks
+    install -Dm644 rblocks.desktop "$pkgdir"/usr/share/applications/rblocks.desktop
+	for _s in 16 32 48; do
+		install -Dm644 assets/ruztpi-blocks-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-blocks.png
+	done
+}
+sha512sums=""

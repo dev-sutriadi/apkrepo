@@ -1,9 +1,9 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rmberry
-pkgver=0.2.1
+pkgver=0.3.0
 pkgrel=0
-_commit=3f66fc2f038baf7b053ec045ec7fe22bc2176d51
-pkgdesc="Game platformer retro ringan untuk Raspberry Pi 1 (X11, ARMv6)"
+_commit=414e810fba8d80228eadcc5f142a9e9bc3b05a97
+pkgdesc="Ruztpi Marberry: game platformer retro ringan untuk Raspberry Pi 1 (X11, ARMv6)"
 url="https://github.com/dev-sutriadi/oldraspi-marberry"
 arch="armhf"
 license="MIT"
@@ -24,6 +24,10 @@ build() {
 package() {
     install -Dm755 target/release/rmberry "$pkgdir"/usr/bin/rmberry
     install -Dm644 rmberry.desktop "$pkgdir"/usr/share/applications/rmberry.desktop
+	for _s in 16 32 48; do
+		install -Dm644 assets/ruztpi-marberry-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-marberry.png
+	done
 }
 
 sha512sums=""

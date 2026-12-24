@@ -1,9 +1,9 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rcontrol
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=0
-_commit=9dac1255f956e1ebe877b21b476f13439576d400
-pkgdesc="Control Panel ringan bergaya Windows NT untuk Raspberry Pi 1 (X11, render CPU)"
+_commit=d320a4544843bbee531320f3e52eb1ce38967e83
+pkgdesc="Ruztpi Control Panel: control Panel ringan untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-cpanel"
 arch="armhf"
 license="MIT"
@@ -25,5 +25,9 @@ build() {
 package() {
 	install -Dm755 target/release/rcontrol -t "$pkgdir"/usr/bin/
 	install -Dm644 packaging/rcontrol.desktop -t "$pkgdir"/usr/share/applications/
+	for _s in 16 32 48; do
+		install -Dm644 assets/ruztpi-cpanel-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-cpanel.png
+	done
 }
 sha512sums=""

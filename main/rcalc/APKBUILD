@@ -1,9 +1,9 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rcalc
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=0
-_commit=8c88ac4c1f768cdab6181449091f600c32e32433
-pkgdesc="Kalkulator bergaya Windows NT untuk Raspberry Pi 1 (X11, render CPU)"
+_commit=1ac8705711a8cb972d1593ce7059b69c22c97670
+pkgdesc="Ruztpi Calculator: kalkulator untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-kalkulator"
 arch="armhf"
 license="MIT"
@@ -31,12 +31,16 @@ package() {
     cat > "$pkgdir"/usr/share/applications/rcalc.desktop <<'EOF'
 [Desktop Entry]
 Type=Application
-Name=Kalkulator
+Name=Ruztpi Calculator
 Comment=Kalkulator standar dan ilmiah
 Exec=rcalc
-Icon=accessories-calculator
+Icon=ruztpi-calc
 Terminal=false
 Categories=Utility;Calculator;
 EOF
+	for _s in 16 32 48; do
+		install -Dm644 assets/ruztpi-calc-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-calc.png
+	done
 }
 sha512sums=""
