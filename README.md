@@ -19,6 +19,7 @@ berisi aplikasi ringan yang kita bangun sendiri. Dilayani sebagai situs statis l
 | `rsol` | Ruztpi Solitaire (Klondike & FreeCell) | [oldraspi-solitaire](https://github.com/dev-sutriadi/oldraspi-solitaire) |
 | `rblocks` | Ruztpi Blocks (sebelumnya `rtetris`) | [oldraspi-blocks](https://github.com/dev-sutriadi/oldraspi-blocks) |
 | `rmberry` | Ruztpi Marberry: game platformer retro | [oldraspi-marberry](https://github.com/dev-sutriadi/oldraspi-marberry) |
+| `rpdf` | Ruztpi PDF: pembaca PDF (perlu repo `community` untuk `mupdf-tools`) | [oldraspi-pdfapp](https://github.com/dev-sutriadi/oldraspi-pdfapp) |
 
 ## Memakai repo ini di Raspberry Pi
 
@@ -33,7 +34,7 @@ echo https://apkrepo.sutriadi.com/v3.25/main | sudo tee -a /etc/apk/repositories
 
 # 3. Perbarui indeks dan pasang aplikasi
 sudo apk update
-sudo apk add rdesk rfm rcalc rcontrol rterm rpad rpv rpaint rbrowse rsol rblocks rmberry
+sudo apk add rdesk rfm rcalc rcontrol rterm rpad rpv rpaint rbrowse rsol rblocks rmberry rpdf
 ```
 
 Ganti `v3.25` dengan versi Alpine di Pi Anda (`cat /etc/alpine-release`) bila repo sudah menyediakan versi itu.
