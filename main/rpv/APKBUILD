@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rpv
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=0
-_commit=72708dd77e53679a9f629f0721ac3b0f9615bc32
+_commit=832b2da3bb1b4f2b0489a38d7885d31153b3e2a3
 pkgdesc="Ruztpi Picture Viewer: penampil gambar ringan untuk Raspberry Pi 1 (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-picviewer"
 arch="armhf"
