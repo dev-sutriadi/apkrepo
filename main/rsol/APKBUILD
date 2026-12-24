@@ -1,9 +1,9 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rsol
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=0
-_commit=566f4d2bb43802432adc4c75e87bc56c680a488d
-pkgdesc="Solitaire ringan (Klondike & FreeCell) untuk Raspberry Pi 1 (X11, render CPU)"
+_commit=43a990d31e9a28ad0369295177f46eb6a6d235e4
+pkgdesc="Ruztpi Solitaire: solitaire ringan (Klondike & FreeCell) untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-solitaire"
 arch="armhf"
 license="custom"
@@ -29,7 +29,9 @@ check() {
 package() {
     install -Dm755 target/release/rsol -t "$pkgdir"/usr/bin/
     install -Dm644 rsol.desktop -t "$pkgdir"/usr/share/applications/
+	for _s in 16 32 48; do
+		install -Dm644 assets/ruztpi-solitaire-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-solitaire.png
+	done
 }
-sha512sums="
-360042a870a1dfc53330f3cdb5902533c81ea06d60d50efc05eaac00d7f60a3024d419307240be6095330d95cecd1ef1397235c74a0581a618eaa39fb5716bdf  rsol-566f4d2bb43802432adc4c75e87bc56c680a488d.tar.gz
-"
+sha512sums=""

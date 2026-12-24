@@ -1,9 +1,9 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rpad
-pkgver=0.3.3
+pkgver=0.4.0
 pkgrel=0
-_commit=907a0a4e9a3c784d5a161983056952d3cb3b8700
-pkgdesc="Editor teks ringan untuk Raspberry Pi 1 (X11, render CPU)"
+_commit=a62eefbcd90e37168ebc0f4d53fcf2304e63f9ee
+pkgdesc="Ruztpi Text Editor: editor teks ringan untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-text-editor"
 arch="armhf"
 license="custom"
@@ -25,5 +25,9 @@ build() {
 package() {
     install -Dm755 target/release/rpad -t "$pkgdir"/usr/bin/
     install -Dm644 rpad.desktop -t "$pkgdir"/usr/share/applications/
+	for _s in 16 32 48; do
+		install -Dm644 assets/ruztpi-editor-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-editor.png
+	done
 }
 sha512sums=""
