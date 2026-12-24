@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rpi-calculator
-pkgver=0.2.0_rc1
-pkgrel=1
-_commit=17d6adfbeef6fe938885c07f5cb3b4b1c4fe29ba
+pkgver=0.2.0_rc2
+pkgrel=0
+_commit=06c063c4f8eaad15aab24d367094e4e69e7bcc90
 pkgdesc="Kalkulator native ringan untuk Raspberry Pi 1 (X11, ARMv6)"
 url="https://github.com/dev-sutriadi/oldraspi-kalkulator"
 arch="armhf"
@@ -15,12 +15,11 @@ builddir="$srcdir/oldraspi-kalkulator-$_commit"
 
 prepare() {
     default_prepare
-    # Source release belum menyertakan Cargo.lock; biarkan Cargo membuatnya.
-    cargo fetch
+    cargo fetch --locked
 }
 
 build() {
-    cargo build --release
+    cargo build --frozen --release
 }
 
 package() {
