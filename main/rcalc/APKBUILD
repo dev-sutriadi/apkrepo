@@ -1,13 +1,16 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
-pkgname=rpi-calculator
-pkgver=0.2.0_rc2
+pkgname=rcalc
+pkgver=0.3.0
 pkgrel=0
-_commit=06c063c4f8eaad15aab24d367094e4e69e7bcc90
-pkgdesc="Kalkulator native ringan untuk Raspberry Pi 1 (X11, ARMv6)"
+_commit=8c88ac4c1f768cdab6181449091f600c32e32433
+pkgdesc="Kalkulator bergaya Windows NT untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-kalkulator"
 arch="armhf"
 license="MIT"
-depends="libx11"
+depends="font-dejavu"
+# Sebelum 0.3.0 paket ini bernama rpi-calculator; apk upgrade menggantinya.
+provides="rpi-calculator=$pkgver-r$pkgrel"
+replaces="rpi-calculator"
 makedepends="cargo"
 options="net !check"
 source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-kalkulator/archive/$_commit.tar.gz"
@@ -23,15 +26,15 @@ build() {
 }
 
 package() {
-    # Nama paket tetap rpi-calculator; command publik diseragamkan menjadi rcalc.
-    install -Dm755 target/release/rpi-calculator "$pkgdir"/usr/bin/rcalc
+    install -Dm755 target/release/rcalc "$pkgdir"/usr/bin/rcalc
     install -d "$pkgdir"/usr/share/applications
     cat > "$pkgdir"/usr/share/applications/rcalc.desktop <<'EOF'
 [Desktop Entry]
 Type=Application
-Name=Old Raspi Calculator
-Comment=Kalkulator ringan
+Name=Kalkulator
+Comment=Kalkulator standar dan ilmiah
 Exec=rcalc
+Icon=accessories-calculator
 Terminal=false
 Categories=Utility;Calculator;
 EOF
