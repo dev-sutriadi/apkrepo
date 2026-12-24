@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rpdf
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=0
-_commit=d7aed59408c1d1bc39daf1ed2e53210f38295a0a
+_commit=d4b3b1747271722aa35262d91758696f1ed06fab
 pkgdesc="Ruztpi PDF: pembaca PDF ringan untuk Raspberry Pi 1 (X11, mesin MuPDF)"
 url="https://github.com/dev-sutriadi/oldraspi-pdfapp"
 arch="armhf"
