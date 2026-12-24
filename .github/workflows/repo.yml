@@ -47,7 +47,9 @@ jobs:
         run: |
           for f in out/main/armhf/*.apk; do
             d=$(mktemp -d); tar xzf "$f" -C "$d" 2>/dev/null
-            for b in "$d"/usr/bin/*; do
+            for b in "$d"/usr/bin/* "$d"/usr/lib/cups/filter/*; do
+              # Tidak semua paket punya keduanya.
+              [ -f "$b" ] || continue
               echo "$(basename "$f"): $(readelf -A "$b" | grep Tag_CPU_arch:)"
               # rbrowse memuat asm ARMv7 milik ring yang hanya dipanggil setelah
               # pemeriksaan CPU saat jalan, jadi atributnya terbaca v7.

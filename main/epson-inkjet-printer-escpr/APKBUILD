@@ -1,0 +1,44 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+# Driver Epson dari Alpine, dibangun ulang dengan satu perbaikan: sejak CUPS 2.4.21
+# cupsRasterReadPixels hanya menerima satu baris sekali baca, sedangkan epson-escpr-wrapper
+# meminta 128 baris, sehingga halaman yang dicetak kosong. pkgrel=100 membuatnya dipilih
+# apk di atas paket Alpine (r0). Hapus resep ini bila Alpine sudah memperbaikinya.
+pkgname=epson-inkjet-printer-escpr
+pkgver=1.8.8
+pkgrel=100
+pkgdesc="Epson Inkjet Printer Driver (ESC/P-R), diperbaiki untuk CUPS 2.4.21"
+url="https://download.ebz.epson.net/dsc/search/01/search/?OSC=LX"
+arch="armhf"
+license="GPL-2.0-or-later"
+depends="cups-filters"
+makedepends="cups-dev"
+options="net !check"
+source="$pkgname-$pkgver.tar.gz::https://archive.ubuntu.com/ubuntu/pool/universe/e/epson-inkjet-printer-escpr/${pkgname}_$pkgver.orig.tar.gz"
+builddir="$srcdir/$pkgname-$pkgver"
+
+prepare() {
+	default_prepare
+	sed -i 's/^\(#define CUPS_READ_LINE[[:space:]]*\)128/\11/' src/wrapper.c
+	grep -q '^#define CUPS_READ_LINE[[:space:]]*1\r\?$' src/wrapper.c
+}
+
+build() {
+	# Kode lama: GCC 14 menolak deklarasi implisit dan penunjuk yang tidak cocok.
+	CFLAGS="$CFLAGS -Wno-implicit-function-declaration -Wno-incompatible-pointer-types -Wno-int-conversion" \
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--disable-static \
+		--prefix=/usr \
+		--with-cupsfilterdir=/usr/lib/cups/filter \
+		--with-cupsppddir=/usr/share/ppd
+	make
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+	find "$pkgdir" -name '*.la' -delete
+}
+sha512sums="
+7d46ed88383f9b1fb3b33a426689269f1d26fba0ab6f0110935b8255e75789a539d4c582755052456943e9d37fc8fde825082dec723475b706c0bf0755363ac1  epson-inkjet-printer-escpr-1.8.8.tar.gz
+"
