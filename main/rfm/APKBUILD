@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rfm
-pkgver=0.1.0_git20261222
-pkgrel=3
-_commit=c8f8ea6469170aed024d99e3422b046353bf72c7
+pkgver=0.2.0
+pkgrel=0
+_commit=82f9e06fe266b55a4c439b490f0fb24d0fd7ca90
 pkgdesc="Pengelola berkas ringan untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-fileman"
 arch="armhf"
