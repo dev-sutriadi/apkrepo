@@ -1,0 +1,34 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rpdf
+pkgver=0.1.0
+pkgrel=0
+_commit=80de577181fea69ef091c62e579061a39268e8ef
+pkgdesc="Ruztpi PDF: pembaca PDF ringan untuk Raspberry Pi 1 (X11, mesin MuPDF)"
+url="https://github.com/dev-sutriadi/oldraspi-pdfapp"
+arch="armhf"
+license="MIT"
+depends="font-dejavu mupdf-tools"
+makedepends="cargo"
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-pdfapp/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-pdfapp-$_commit"
+
+prepare() {
+    default_prepare
+    cargo fetch --locked
+}
+
+build() {
+    cargo build --frozen --release
+}
+
+package() {
+    install -Dm755 target/release/rpdf "$pkgdir"/usr/bin/rpdf
+    install -Dm644 packaging/rpdf.desktop -t "$pkgdir"/usr/share/applications/
+    install -Dm644 assets/icon-16.argb "$pkgdir"/usr/share/rdesk/icons/ruztpi-pdf.argb
+	for _s in 16 32 48; do
+		install -Dm644 assets/ruztpi-pdf-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-pdf.png
+	done
+}
+sha512sums=""
