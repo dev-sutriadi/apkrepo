@@ -1,13 +1,13 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rcontrol
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=0
-_commit=d320a4544843bbee531320f3e52eb1ce38967e83
+_commit=0d2f030622add38bef3e09597a3c8a716165e5af
 pkgdesc="Ruztpi Control Panel: control Panel ringan untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-cpanel"
 arch="armhf"
 license="MIT"
-depends="font-dejavu alsa-utils cmd:sudo"
+depends="font-dejavu alsa-utils tzdata setxkbmap xset chrony cmd:sudo"
 makedepends="cargo"
 options="net !check"
 source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-cpanel/archive/$_commit.tar.gz"
