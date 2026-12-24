@@ -1,0 +1,36 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=wordcraft-lite
+pkgver=0.10.0
+pkgrel=0
+pkgdesc="WordCraft Lite: pengolah kata bergaya Office 98 untuk Raspberry Pi 1 (X11)"
+url="https://github.com/isutriadi/wordcraft-lite"
+arch="armhf"
+license="(MIT OR Apache-2.0) AND OFL-1.1"
+depends="font-liberation"
+makedepends="libgcc"
+# Biner rilis dipakai apa adanya: sudah diuji di CI dengan pustaka Alpine armhf,
+# sedangkan membangun WordCraft di dalam QEMU memakan waktu berjam-jam.
+options="!check !strip"
+source="$pkgname-$pkgver::https://github.com/isutriadi/wordcraft-lite/releases/download/v$pkgver/wordcraft-lite-armv6-musleabihf
+	wordcraft-lite.desktop
+	wordcraft-lite.argb
+	wordcraft-lite-16.png
+	wordcraft-lite-32.png
+	wordcraft-lite-48.png
+	"
+builddir="$srcdir"
+
+build() {
+	:
+}
+
+package() {
+	install -Dm755 $pkgname-$pkgver "$pkgdir"/usr/bin/wordcraft-lite
+	install -Dm644 wordcraft-lite.desktop -t "$pkgdir"/usr/share/applications/
+	install -Dm644 wordcraft-lite.argb -t "$pkgdir"/usr/share/rdesk/icons/
+	for _s in 16 32 48; do
+		install -Dm644 wordcraft-lite-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/wordcraft-lite.png
+	done
+}
+sha512sums=""

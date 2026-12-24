@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=WordCraft Lite
+GenericName=Pengolah Kata
+Comment=Pengolah kata bergaya Office 98 untuk Raspberry Pi 1
+Exec=wordcraft-lite %F
+Icon=wordcraft-lite
+Terminal=false
+Categories=Office;WordProcessor;
+MimeType=application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.oasis.opendocument.text;application/rtf;
