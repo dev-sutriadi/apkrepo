@@ -11,11 +11,15 @@ Cara memakai repo di Pi ada di [README branch `main`](../../blob/main/README.md)
 | `keys/sutriadi-apkrepo.rsa.pub` | Kunci publik penanda tangan; disalin ke `/etc/apk/keys/` di Pi. |
 | `scripts/build-in-alpine.sh` | Dijalankan di kontainer Alpine armhf: bangun paket, buat dan tandatangani `APKINDEX.tar.gz`. |
 | `scripts/make-site.sh` | Susun situs statis (`v3.25/main/armhf/`, kunci publik, `index.html`). |
-| `.github/workflows/repo.yml` | Actions: QEMU armhf, build, cek ARMv6, deploy ke GitHub Pages, hapus artefak. |
+| `.github/workflows/repo.yml` | Actions: QEMU armhf, build, cek ARMv6, deploy ke GitHub Pages (artefak Pages disimpan 1 hari). |
 
-Setiap push ke branch `repo` menjalankan workflow. Paket yang `pkgver-pkgrel`-nya tidak berubah diambil dari
-cache Actions (bukan artefak), jadi hanya paket yang berubah yang dibangun ulang (±4 menit per paket Rust di QEMU).
-Artefak `github-pages` dihapus otomatis setelah deploy.
+Setiap push ke branch `repo` menjalankan workflow. Paket yang `pkgver-pkgrel`-nya sama dengan yang sudah terbit
+diunduh dari situs (indeks dan paket diperiksa tanda tangannya), lalu dari cache Actions; hanya paket yang berubah
+yang dibangun ulang (±4 menit per paket Rust di QEMU). Karena itu, ubah `pkgver` atau naikkan `pkgrel` setiap kali
+isi paket berubah.
+
+Hanya satu run berjalan sekaligus. Run yang sedang berjalan tidak dibatalkan; bila beberapa push datang berdekatan,
+GitHub mengganti run yang masih antre dengan run terbaru, yang sudah memuat semua commit sebelumnya.
 
 ## Menambah atau memperbarui paket
 

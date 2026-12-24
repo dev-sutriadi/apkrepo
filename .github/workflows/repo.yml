@@ -10,12 +10,18 @@ permissions:
   contents: read
   pages: write
   id-token: write
+# Satu run sekaligus. Run yang sedang berjalan TIDAK pernah dibatalkan; GitHub hanya
+# mengganti run yang masih antre dengan run terbaru, dan run terbaru itu sudah memuat
+# semua commit sebelumnya, jadi tidak ada paket yang terlewat.
 concurrency:
   group: pages
   cancel-in-progress: false
 env:
   ALPINE_VER: "3.25"
   KEYNAME: sutriadi-apkrepo.rsa
+  # Paket yang versinya sama dengan yang sudah terbit diunduh dari sini (diperiksa
+  # tanda tangannya), jadi hanya paket yang berubah yang dibangun ulang.
+  SEED_URL: https://apkrepo.sutriadi.com/v3.25/main/armhf
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -35,7 +41,7 @@ jobs:
           mkdir -p out
           docker run --rm --platform linux/arm/v6 \
             -v "$PWD":/src:ro -v "$PWD/out":/out \
-            -e APK_PRIVKEY -e KEYNAME -e OUT_UID="$(id -u)" \
+            -e APK_PRIVKEY -e KEYNAME -e SEED_URL -e OUT_UID="$(id -u)" \
             "alpine:$ALPINE_VER" sh /src/scripts/build-in-alpine.sh
       - name: Verifikasi ARMv6
         run: |
