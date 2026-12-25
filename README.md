@@ -26,6 +26,7 @@ berisi aplikasi ringan yang kita bangun sendiri. Dilayani sebagai situs statis l
 | `rdisk` | Ruztpi Disk: pasang dan lepas USB dengan aman, lihat sisa ruang | [oldraspi-diskman](https://github.com/dev-sutriadi/oldraspi-diskman) |
 | `rplay` | Ruztpi Player: pemutar musik MP3 dan Ogg | [oldraspi-mediaplayer](https://github.com/dev-sutriadi/oldraspi-mediaplayer) |
 | `ruztpi-wordcraft` | Ruztpi WordCraft: pengolah kata bergaya Office 98, DOCX/ODT/PDF | [wordcraft-lite](https://github.com/isutriadi/wordcraft-lite) |
+| `ruztpi-gridcraft` | Ruztpi GridCraft: lembar kerja bergaya Office 98, XLSX/CSV | [gridcraft-lite](https://github.com/isutriadi/gridcraft-lite) |
 | `epson-inkjet-printer-escpr` | Driver Epson dari Alpine, diperbaiki agar tidak mencetak kosong dengan CUPS 2.4.21 (dipasang otomatis oleh Control Panel) | [resep](../../tree/repo/main/epson-inkjet-printer-escpr) |
 
 ## Memakai repo ini di Raspberry Pi
@@ -41,7 +42,7 @@ echo https://apkrepo.sutriadi.com/v3.25/main | sudo tee -a /etc/apk/repositories
 
 # 3. Perbarui indeks dan pasang aplikasi
 sudo apk update
-sudo apk add rdesk rfm rcalc rcontrol rterm rpad rpv rpaint rbrowse rsol rblocks rmberry rpdf rclock rapk rtask rdisk rplay ruztpi-wordcraft
+sudo apk add rdesk rfm rcalc rcontrol rterm rpad rpv rpaint rbrowse rsol rblocks rmberry rpdf rclock rapk rtask rdisk rplay ruztpi-wordcraft ruztpi-gridcraft
 ```
 
 Ganti `v3.25` dengan versi Alpine di Pi Anda (`cat /etc/alpine-release`) bila repo sudah menyediakan versi itu.
