@@ -1,6 +1,6 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=ruztpi-deckcraft
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=0
 pkgdesc="Ruztpi DeckCraft: presentasi bergaya Office 2000 untuk Raspberry Pi 1 (X11)"
 url="https://github.com/isutriadi/deckcraft-lite"
@@ -33,8 +33,8 @@ package() {
 	done
 }
 sha512sums="
-6aff537b095755eaf3b3d17659e8e052202e7c7ced8fc8a211fd273f619ef48a65636386fc13b47f356c357328116d75b8d7b71e457de43559a6c0c75d5488c5  ruztpi-deckcraft-0.2.0
-fe636df3580b3e813f58d0955eba12f47c1118cd905c840e94ac35800f11d9e5ade64242efc926f773042eba25c537486e41b1ecbdcefbdff825e62a105bef4e  ruztpi-deckcraft.desktop
+b5da7ca0f3593a3c4270bb3738a814387139874945a98210efb4e40980fe723fafd26f15b6316844c87b60d2bde540d0df91ffbb1b0b98807c0277840ba36509  ruztpi-deckcraft-0.3.0
+d405416643ba7fa3f6839135e9d97e42b3eaf13936792d2b5356a0e886d3914f94d6313cb5bca9f93d86b38836f9c6fc1d01f01b4a6ea264446e23ced74a99a2  ruztpi-deckcraft.desktop
 a61a5229f63ecf3a7fe4ce864b6fea4b85fff6dde3b1d881564b5fcc25f617b207ce8a91612389ca604a1918ac826d3daa1d1167a2e7da7a545983e7ad72e288  ruztpi-deckcraft.argb
 a77d53b80b527251fa6432aaf120cc17b6e5c92b01ae8dbda6594e7adc1211643b01eff0ac72d1d0a7e896dad15eb919fcca906dfc23d18ab201fc0e85166820  ruztpi-deckcraft-16.png
 125b722dbbeb6df990f55cec0e10e0126db7396ab0774ea0ddeaa269a7f683b2291f7b17cb33b6979e694bdbcaed3222f4fa65c63ccef3f39da84b5e08509cec  ruztpi-deckcraft-32.png
