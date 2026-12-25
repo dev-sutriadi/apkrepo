@@ -28,7 +28,7 @@ berisi aplikasi ringan yang kita bangun sendiri. Dilayani sebagai situs statis l
 | `rplay` | Ruztpi Player: pemutar musik MP3 dan Ogg | [oldraspi-mediaplayer](https://github.com/dev-sutriadi/oldraspi-mediaplayer) |
 | `ruztpi-wordcraft` | Ruztpi WordCraft: pengolah kata bergaya Office 98, DOCX/ODT/PDF | [wordcraft-lite](https://github.com/isutriadi/wordcraft-lite) |
 | `ruztpi-gridcraft` | Ruztpi GridCraft: lembar kerja bergaya Office 98, XLSX/CSV | [gridcraft-lite](https://github.com/isutriadi/gridcraft-lite) |
-| `ruztpi-deckcraft` | Ruztpi DeckCraft: presentasi bergaya Office 2000, PPTX/PDF | [deckcraft-lite](https://github.com/isutriadi/deckcraft-lite) |
+| `ruztpi-deckcraft` | Ruztpi DeckCraft: presentasi bergaya Office 2000, PPTX/ODP/PDF | [deckcraft-lite](https://github.com/isutriadi/deckcraft-lite) |
 | `epson-inkjet-printer-escpr` | Driver Epson dari Alpine, diperbaiki agar tidak mencetak kosong dengan CUPS 2.4.21 (dipasang otomatis oleh Control Panel) | [resep](../../tree/repo/main/epson-inkjet-printer-escpr) |
 
 ## Memakai repo ini di Raspberry Pi
