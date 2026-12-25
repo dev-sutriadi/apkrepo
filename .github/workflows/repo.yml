@@ -50,6 +50,8 @@ jobs:
             for b in "$d"/usr/bin/* "$d"/usr/lib/cups/filter/*; do
               # Tidak semua paket punya keduanya.
               [ -f "$b" ] || continue
+              # Skrip shell tidak punya atribut ARM; hanya biner yang diperiksa.
+              [ "$(head -c 2 "$b")" != "#!" ] || continue
               echo "$(basename "$f"): $(readelf -A "$b" | grep Tag_CPU_arch:)"
               # rbrowse memuat asm ARMv7 milik ring yang hanya dipanggil setelah
               # pemeriksaan CPU saat jalan, jadi atributnya terbaca v7.
