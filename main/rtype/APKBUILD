@@ -1,0 +1,35 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rtype
+pkgver=0.2.0
+pkgrel=0
+_commit=661c763578d39506135d4df732ab9dbda8e7d1fa
+pkgdesc="Ruztpi Typing: belajar mengetik sepuluh jari, dengan permainan dan rekor (X11)"
+url="https://github.com/dev-sutriadi/oldraspi-rtype"
+arch="armhf"
+license="MIT"
+depends="font-dejavu"
+makedepends="cargo"
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-rtype/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-rtype-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --locked
+}
+
+build() {
+	cargo build --frozen --release
+}
+
+package() {
+	install -Dm755 target/release/rtype -t "$pkgdir"/usr/bin/
+	install -Dm644 packaging/rtype.desktop -t "$pkgdir"/usr/share/applications/
+	for _s in 16 32 48; do
+		install -Dm644 assets/ruztpi-typing-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-typing.png
+	done
+	# Ikon menu Start rdesk.
+	install -Dm644 assets/icon-16.argb "$pkgdir"/usr/share/rdesk/icons/ruztpi-typing.argb
+}
+sha512sums=""
