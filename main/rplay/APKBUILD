@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rplay
-pkgver=0.3.1
+pkgver=0.3.2
 pkgrel=0
-_commit=d7c54098b6f949247d394b3114d341cc93250f74
+_commit=f4c0890f87c87da84061afcda8f2d8e7a8caf22b
 pkgdesc="Ruztpi Player: pemutar musik MP3 dan Ogg Vorbis untuk Raspberry Pi 1 (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-mediaplayer"
 arch="armhf"
