@@ -1,0 +1,42 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=ruztpi-gridcraft
+pkgver=0.2.0
+pkgrel=0
+pkgdesc="Ruztpi GridCraft: lembar kerja bergaya Office 98 untuk Raspberry Pi 1 (X11)"
+url="https://github.com/isutriadi/gridcraft-lite"
+arch="armhf"
+license="MIT OR Apache-2.0"
+depends="font-dejavu font-liberation"
+# Biner rilis statis dipakai apa adanya: sudah diuji di CI pada ARM1176 teremulasi,
+# sedangkan membangun GridCraft di dalam QEMU memakan waktu berjam-jam.
+options="!check !strip"
+source="$pkgname-$pkgver::https://github.com/isutriadi/gridcraft-lite/releases/download/v$pkgver/ruztpi-gridcraft-armv6-musl
+	ruztpi-gridcraft.desktop
+	ruztpi-gridcraft.argb
+	ruztpi-gridcraft-16.png
+	ruztpi-gridcraft-32.png
+	ruztpi-gridcraft-48.png
+	"
+builddir="$srcdir"
+
+build() {
+	:
+}
+
+package() {
+	install -Dm755 $pkgname-$pkgver "$pkgdir"/usr/bin/ruztpi-gridcraft
+	install -Dm644 ruztpi-gridcraft.desktop -t "$pkgdir"/usr/share/applications/
+	install -Dm644 ruztpi-gridcraft.argb -t "$pkgdir"/usr/share/rdesk/icons/
+	for _s in 16 32 48; do
+		install -Dm644 ruztpi-gridcraft-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-gridcraft.png
+	done
+}
+sha512sums="
+5ad94534fa1f2a794571e670d6f616911dd82275d990021029e6452979185b909218a009bbd4682e878603d3bbb9feeb8a922d4669c01da758b9dde14a6637d3  ruztpi-gridcraft-0.2.0
+8b3600424cf961470667c260427ff2a268b7cd74771f4ab611292956eebaa3023684f9639636111e8976f7dd6a7d6af8e4da4e2ed8d01a60cd73accdb15e1ca8  ruztpi-gridcraft.desktop
+22448376027f479a1ace18f80125c3b401ec15e988077835e49b4292b16c1dff52a6d8be2536ddfb03cdaa390febc6b34acd57ee98d3df947d9569d0eaf862a2  ruztpi-gridcraft.argb
+4945236f1779e935f5ac56fe971027055f88294e4ac0abe680a36c33fcc8754e459dbdc5e47aa5f24a4995ca67c480645aa37b1d8c603f964d594a5ffc557115  ruztpi-gridcraft-16.png
+3e85c376b4091100e71c7a24b9b5a49dd5a7326813c1e63c6894082a04f6b4429a34bcad20c5a6e70699916fd748f6185bdeb41d62dec608470f96d3de67b613  ruztpi-gridcraft-32.png
+cd56f700e3d81809a40a3ebf719b3be678e82df41912b6a26f7cfae87b46614c6f16e63b5ab1331a40647e06d72f6f595819fb5a44046c90e66332d40b8035a6  ruztpi-gridcraft-48.png
+"

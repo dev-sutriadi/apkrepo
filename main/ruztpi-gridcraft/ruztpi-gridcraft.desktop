@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Ruztpi GridCraft
+GenericName=Lembar Kerja
+Comment=Lembar kerja bergaya Office 98 untuk Raspberry Pi 1
+Exec=ruztpi-gridcraft %F
+Icon=ruztpi-gridcraft
+Terminal=false
+Categories=Office;Spreadsheet;
+MimeType=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.ms-excel;application/vnd.oasis.opendocument.spreadsheet;text/csv;text/tab-separated-values;
+StartupWMClass=ruztpi-gridcraft
