@@ -24,5 +24,6 @@ build() {
 
 package() {
     install -Dm755 target/release/rdesk -t "$pkgdir"/usr/bin/
+    install -Dm755 assets/ruztpi-example-files -t "$pkgdir"/usr/bin/
 }
 sha512sums=""
