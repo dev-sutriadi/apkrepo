@@ -1,13 +1,13 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rdesk
-pkgver=0.8.0
+pkgver=0.9.0
 pkgrel=0
-_commit=9716b8b5e7ef18554c198fa78eb1002ab22bc85a
+_commit=4305da3d984b7783adbac6f795655c8ec0ee7ab1
 pkgdesc="Ruztpi Desktop: desktop ringan untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-desktop"
 arch="armhf"
 license="custom"
-depends="font-dejavu icewm xdg-utils xterm"
+depends="font-dejavu icewm ssl_client xdg-utils xterm"
 makedepends="cargo"
 options="net !check"
 source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-desktop/archive/$_commit.tar.gz"
@@ -24,5 +24,6 @@ build() {
 
 package() {
     install -Dm755 target/release/rdesk -t "$pkgdir"/usr/bin/
+    install -Dm755 assets/ruztpi-example-files -t "$pkgdir"/usr/bin/
 }
 sha512sums=""
