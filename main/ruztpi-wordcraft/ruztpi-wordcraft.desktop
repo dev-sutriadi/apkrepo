@@ -2,7 +2,7 @@
 Type=Application
 Name=Ruztpi WordCraft
 GenericName=Pengolah Kata
-Comment=Pengolah kata bergaya Office 98 untuk Raspberry Pi 1
+Comment=Pengolah kata bergaya Office XP untuk Raspberry Pi 1
 Exec=ruztpi-wordcraft %F
 Icon=ruztpi-wordcraft
 Terminal=false
