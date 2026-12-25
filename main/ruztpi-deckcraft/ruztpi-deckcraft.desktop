@@ -7,5 +7,5 @@ Exec=ruztpi-deckcraft %F
 Icon=ruztpi-deckcraft
 Terminal=false
 Categories=Office;Presentation;
-MimeType=application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.ms-powerpoint;
+MimeType=application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.oasis.opendocument.presentation;application/vnd.ms-powerpoint;
 StartupWMClass=ruztpi-deckcraft
