@@ -1,0 +1,42 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=ruztpi-deckcraft
+pkgver=0.2.0
+pkgrel=0
+pkgdesc="Ruztpi DeckCraft: presentasi bergaya Office 2000 untuk Raspberry Pi 1 (X11)"
+url="https://github.com/isutriadi/deckcraft-lite"
+arch="armhf"
+license="MIT OR Apache-2.0"
+depends="font-dejavu font-liberation"
+# Biner rilis statis dipakai apa adanya: sudah diuji di CI pada ARM1176 teremulasi,
+# sedangkan membangun DeckCraft di dalam QEMU memakan waktu berjam-jam.
+options="!check !strip"
+source="$pkgname-$pkgver::https://github.com/isutriadi/deckcraft-lite/releases/download/v$pkgver/ruztpi-deckcraft-armv6-musl
+	ruztpi-deckcraft.desktop
+	ruztpi-deckcraft.argb
+	ruztpi-deckcraft-16.png
+	ruztpi-deckcraft-32.png
+	ruztpi-deckcraft-48.png
+	"
+builddir="$srcdir"
+
+build() {
+	:
+}
+
+package() {
+	install -Dm755 $pkgname-$pkgver "$pkgdir"/usr/bin/ruztpi-deckcraft
+	install -Dm644 ruztpi-deckcraft.desktop -t "$pkgdir"/usr/share/applications/
+	install -Dm644 ruztpi-deckcraft.argb -t "$pkgdir"/usr/share/rdesk/icons/
+	for _s in 16 32 48; do
+		install -Dm644 ruztpi-deckcraft-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-deckcraft.png
+	done
+}
+sha512sums="
+6aff537b095755eaf3b3d17659e8e052202e7c7ced8fc8a211fd273f619ef48a65636386fc13b47f356c357328116d75b8d7b71e457de43559a6c0c75d5488c5  ruztpi-deckcraft-0.2.0
+fe636df3580b3e813f58d0955eba12f47c1118cd905c840e94ac35800f11d9e5ade64242efc926f773042eba25c537486e41b1ecbdcefbdff825e62a105bef4e  ruztpi-deckcraft.desktop
+a61a5229f63ecf3a7fe4ce864b6fea4b85fff6dde3b1d881564b5fcc25f617b207ce8a91612389ca604a1918ac826d3daa1d1167a2e7da7a545983e7ad72e288  ruztpi-deckcraft.argb
+a77d53b80b527251fa6432aaf120cc17b6e5c92b01ae8dbda6594e7adc1211643b01eff0ac72d1d0a7e896dad15eb919fcca906dfc23d18ab201fc0e85166820  ruztpi-deckcraft-16.png
+125b722dbbeb6df990f55cec0e10e0126db7396ab0774ea0ddeaa269a7f683b2291f7b17cb33b6979e694bdbcaed3222f4fa65c63ccef3f39da84b5e08509cec  ruztpi-deckcraft-32.png
+de6c947ea0a4bb0c630b50d3eac5e4fe1b6e8746628365c765affa07628cbda80f334796b2caa8975888a36636a7660239bd3921ceea2e56d0aa39bbaf46032c  ruztpi-deckcraft-48.png
+"

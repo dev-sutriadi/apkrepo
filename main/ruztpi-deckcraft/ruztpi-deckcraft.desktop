@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Ruztpi DeckCraft
+GenericName=Presentasi
+Comment=Presentasi bergaya Office 2000 untuk Raspberry Pi 1
+Exec=ruztpi-deckcraft %F
+Icon=ruztpi-deckcraft
+Terminal=false
+Categories=Office;Presentation;
+MimeType=application/vnd.openxmlformats-officedocument.presentationml.presentation;application/vnd.ms-powerpoint;
+StartupWMClass=ruztpi-deckcraft
