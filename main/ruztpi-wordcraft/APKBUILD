@@ -1,6 +1,6 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=ruztpi-wordcraft
-pkgver=0.14.0
+pkgver=0.15.0
 pkgrel=0
 pkgdesc="Ruztpi WordCraft: pengolah kata bergaya Office 98 untuk Raspberry Pi 1 (X11)"
 url="https://github.com/isutriadi/wordcraft-lite"
@@ -34,7 +34,7 @@ package() {
 	done
 }
 sha512sums="
-54bedafe8483923d9879cc141d6888988677754046244cb31a4327f643e7c626b78117533d206a0cb766ead39de849fe8979e065c002d617a093ee9a978dd2a4  ruztpi-wordcraft-0.14.0
+20f00e888319f02ff26a2ceea423d722dd84a7784252f12a8e64e288bb9a77ee44e0a67d0f72270a00aea8a3ca20bc880ea6dcfc400e1a039f145cc5084ed670  ruztpi-wordcraft-0.15.0
 f6f99e55b74e249d29915e70d3093325cccbbbdfdb9fa692d0abe48ae7e1e3594be1f586a350ac0315fd88ad1e6ecbd0f39b0045c5a4a1045fa35fec471da302  ruztpi-wordcraft.desktop
 6fec28f2c5bff1960bf9112197db0f8e43b7013e0c6f436c10ad0c3c2b3bb0f9874eee355f187f416b02c4ee14488564c5b7bfb7fc31a785f16bb585b930a6d5  ruztpi-wordcraft.argb
 22e903f41c5b070b79f5c41b26194d71eba076c280037fdeb470d8aaf94744406255c39d2c3c90985f7a78705fd0409035720f7d6e04a6e644abd66ece940c7c  ruztpi-wordcraft-16.png
