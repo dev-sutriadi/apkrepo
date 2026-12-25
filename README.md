@@ -22,6 +22,7 @@ berisi aplikasi ringan yang kita bangun sendiri. Dilayani sebagai situs statis l
 | `rpdf` | Ruztpi PDF: pembaca PDF (perlu repo `community` untuk `mupdf-tools`) | [oldraspi-pdfapp](https://github.com/dev-sutriadi/oldraspi-pdfapp) |
 | `rclock` | Ruztpi Clock: jam, kalender, dan alarm | [oldraspi-clock](https://github.com/dev-sutriadi/oldraspi-clock) |
 | `rapk` | Ruztpi APK Manager: daftar, pasang, dan hapus paket Ruztpi dan Alpine | [oldraspi-apkman](https://github.com/dev-sutriadi/oldraspi-apkman) |
+| `rmail` | Ruztpi Mail: email lewat IMAP dan SMTP | [oldraspi-mailclient](https://github.com/dev-sutriadi/oldraspi-mailclient) |
 | `rtask` | Ruztpi Task Manager: pantau CPU/RAM dan tutup aplikasi macet | [oldraspi-taskman](https://github.com/dev-sutriadi/oldraspi-taskman) |
 | `rdisk` | Ruztpi Disk: pasang dan lepas USB dengan aman, lihat sisa ruang | [oldraspi-diskman](https://github.com/dev-sutriadi/oldraspi-diskman) |
 | `rplay` | Ruztpi Player: pemutar musik MP3 dan Ogg | [oldraspi-mediaplayer](https://github.com/dev-sutriadi/oldraspi-mediaplayer) |
@@ -43,7 +44,7 @@ echo https://apkrepo.sutriadi.com/v3.25/main | sudo tee -a /etc/apk/repositories
 
 # 3. Perbarui indeks dan pasang aplikasi
 sudo apk update
-sudo apk add rdesk rfm rcalc rcontrol rterm rpad rpv rpaint rbrowse rsol rblocks rmberry rpdf rclock rapk rtask rdisk rplay ruztpi-wordcraft ruztpi-gridcraft ruztpi-deckcraft
+sudo apk add rdesk rfm rcalc rcontrol rterm rpad rpv rpaint rbrowse rsol rblocks rmberry rpdf rclock rapk rmail rtask rdisk rplay ruztpi-wordcraft ruztpi-gridcraft ruztpi-deckcraft
 ```
 
 Ganti `v3.25` dengan versi Alpine di Pi Anda (`cat /etc/alpine-release`) bila repo sudah menyediakan versi itu.
