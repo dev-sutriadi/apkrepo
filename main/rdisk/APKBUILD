@@ -1,13 +1,13 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rdisk
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=0
-_commit=7c6af16c46d34007db855d378482772755f56912
-pkgdesc="Ruztpi Disk: pasang dan lepas USB dengan aman, lihat sisa ruang (X11, render CPU)"
+_commit=bb9e1e5950dd17d1132f984341951bdca70873a7
+pkgdesc="Ruztpi Disk: pasang, lepas, partisi, dan format USB (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-diskman"
 arch="armhf"
 license="MIT"
-depends="font-dejavu cmd:sudo"
+depends="font-dejavu cmd:sudo sfdisk dosfstools exfatprogs e2fsprogs"
 makedepends="cargo"
 options="net !check"
 source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-diskman/archive/$_commit.tar.gz"
