@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rapk
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=0
-_commit=7187f5df62650a6d776d3c86c4b95e628466e982
+_commit=7f5799cc397418d447a0f0730964be26a6b816be
 pkgdesc="Ruztpi APK Manager: pengelola paket apk untuk Raspberry Pi 1 (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-apkman"
 arch="armhf"
