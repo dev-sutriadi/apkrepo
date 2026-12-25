@@ -29,6 +29,7 @@ berisi aplikasi ringan yang kita bangun sendiri. Dilayani sebagai situs statis l
 | `ruztpi-wordcraft` | Ruztpi WordCraft: pengolah kata bergaya Office 98, DOCX/ODT/PDF | [wordcraft-lite](https://github.com/isutriadi/wordcraft-lite) |
 | `ruztpi-gridcraft` | Ruztpi GridCraft: lembar kerja bergaya Office 98, XLSX/CSV | [gridcraft-lite](https://github.com/isutriadi/gridcraft-lite) |
 | `ruztpi-deckcraft` | Ruztpi DeckCraft: presentasi bergaya Office 2000, PPTX/ODP/PDF | [deckcraft-lite](https://github.com/isutriadi/deckcraft-lite) |
+| `rtype` | Ruztpi Typing: belajar mengetik sepuluh jari, dengan permainan dan rekor | [oldraspi-rtype](https://github.com/dev-sutriadi/oldraspi-rtype) |
 | `epson-inkjet-printer-escpr` | Driver Epson dari Alpine, diperbaiki agar tidak mencetak kosong dengan CUPS 2.4.21 (dipasang otomatis oleh Control Panel) | [resep](../../tree/repo/main/epson-inkjet-printer-escpr) |
 
 ## Memakai repo ini di Raspberry Pi
@@ -44,7 +45,7 @@ echo https://apkrepo.sutriadi.com/v3.25/main | sudo tee -a /etc/apk/repositories
 
 # 3. Perbarui indeks dan pasang aplikasi
 sudo apk update
-sudo apk add rdesk rfm rcalc rcontrol rterm rpad rpv rpaint rbrowse rsol rblocks rmberry rpdf rclock rapk rmail rtask rdisk rplay ruztpi-wordcraft ruztpi-gridcraft ruztpi-deckcraft
+sudo apk add rdesk rfm rcalc rcontrol rterm rpad rpv rpaint rbrowse rsol rblocks rmberry rpdf rclock rapk rmail rtask rdisk rplay ruztpi-wordcraft ruztpi-gridcraft ruztpi-deckcraft rtype
 ```
 
 Ganti `v3.25` dengan versi Alpine di Pi Anda (`cat /etc/alpine-release`) bila repo sudah menyediakan versi itu.
