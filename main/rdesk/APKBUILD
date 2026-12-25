@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rdesk
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=0
-_commit=4df1e4a3eceb4f5c8948eed119f622bb68b53fbf
+_commit=bd50e2cb418b628c6838fe2c7c06bf83fbde4de7
 pkgdesc="Ruztpi Desktop: desktop ringan untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-desktop"
 arch="armhf"
