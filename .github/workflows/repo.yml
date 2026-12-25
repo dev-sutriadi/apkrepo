@@ -53,10 +53,10 @@ jobs:
               # Skrip shell tidak punya atribut ARM; hanya biner yang diperiksa.
               [ "$(head -c 2 "$b")" != "#!" ] || continue
               echo "$(basename "$f"): $(readelf -A "$b" | grep Tag_CPU_arch:)"
-              # rbrowse memuat asm ARMv7 milik ring yang hanya dipanggil setelah
-              # pemeriksaan CPU saat jalan, jadi atributnya terbaca v7.
+              # rbrowse dan rmail memuat asm ARMv7 milik ring yang hanya dipanggil
+              # setelah pemeriksaan CPU saat jalan, jadi atributnya terbaca v7.
               # Pengecualian ini disetujui pemilik; paket lain tetap wajib v6.
-              case "$(basename "$f")" in rbrowse-*) continue ;; esac
+              case "$(basename "$f")" in rbrowse-*|rmail-*) continue ;; esac
               readelf -A "$b" | grep -q 'Tag_CPU_arch: v6'
             done
           done
