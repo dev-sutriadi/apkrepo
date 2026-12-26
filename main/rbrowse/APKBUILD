@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rbrowse
-pkgver=0.5.1
+pkgver=0.6.0
 pkgrel=0
-_commit=f950fd9ca8e301e311c4f067e179f984690bae30
+_commit=e944e15135dd19a30d5cd30fd2ae57d97d824da4
 pkgdesc="Ruztpi Browser: peramban web ringan untuk Raspberry Pi 1 (X11, render CPU, JavaScript ringan opsional)"
 url="https://github.com/dev-sutriadi/oldraspi-browser-mini"
 arch="armhf"
