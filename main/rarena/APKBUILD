@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rarena
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=0
-_commit=9da26a6566367e24498a08d6b8b1ed2c904a250d
+_commit=a677a2ef521312ce46d71634975422a89e3dfd2c
 pkgdesc="Ruztpi Arena: latihan mouse dan keyboard bergaya FPS (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-fpshoot"
 arch="armhf"
