@@ -78,10 +78,24 @@ if [ -n "$SEED_URL" ]; then
 	chown -R builder "$OUT"
 fi
 
-# RPV harus dibangun lebih dahulu karena RFM bergantung padanya.
-for d in "$SRC"/main/rpv/ "$SRC"/main/*/; do
+# Indeks semua paket yang sudah ada lalu tandatangani. abuild memasang dependensi dari sini,
+# jadi paket hasil unduhan atau cache harus sudah terindeks sebelum paket lain dibangun.
+index() {
+	(
+		cd "$DEST"
+		ls *.apk >/dev/null 2>&1 || exit 0
+		rm -f APKINDEX.tar.gz
+		apk index --no-warnings --allow-untrusted -o APKINDEX.tar.gz --rewrite-arch "$ARCH" \
+			--description "apkrepo.sutriadi.com $(date -u +%Y%m%d)" *.apk
+		chown builder . APKINDEX.tar.gz
+		su builder -c "abuild-sign -k '$KEYDIR/$KEYNAME' '$DEST/APKINDEX.tar.gz'"
+	)
+}
+
+# RPV dan Tesseract harus dibangun lebih dahulu karena RFM dan RScan bergantung padanya.
+# Keduanya muncul lagi di daftar kedua, tetapi dilewati karena .apk-nya sudah ada.
+for d in "$SRC"/main/rpv/ "$SRC"/main/tesseract-ocr/ "$SRC"/main/*/; do
 	[ -f "$d/APKBUILD" ] || continue
-	if [ "$d" = "$SRC/main/rpv/" ] && [ "${RPV_DONE:-}" = 1 ]; then continue; fi
 	eval "$(cd "$d" && sh -c '. ./APKBUILD; echo "n=$pkgname v=$pkgver r=$pkgrel"')"
 	f="$n-$v-r$r.apk"
 	if [ -f "$DEST/$f" ]; then
@@ -98,8 +112,8 @@ for d in "$SRC"/main/rpv/ "$SRC"/main/*/; do
 		echo ">> menghitung checksum sumber $n"
 		su builder -c "cd '$w' && abuild checksum"
 	fi
+	index
 	su builder -c "cd '$w' && abuild -r"
-	[ "$n" = rpv ] && RPV_DONE=1
 done
 
 # Buang paket yang tidak lagi ada APKBUILD-nya (versi lama).
@@ -108,11 +122,7 @@ for f in "$DEST"/*.apk; do
 	case " $want " in *" $(basename "$f") "*) ;; *) echo ">> hapus usang $(basename "$f")"; rm -f "$f";; esac
 done
 
-# Indeks ulang semua paket (termasuk dari cache) lalu tandatangani.
-cd "$DEST"
-rm -f APKINDEX.tar.gz
-apk index --no-warnings --allow-untrusted -o APKINDEX.tar.gz --rewrite-arch "$ARCH" \
-	--description "apkrepo.sutriadi.com $(date -u +%Y%m%d)" *.apk
-su builder -c "abuild-sign -k '$KEYDIR/$KEYNAME' '$DEST/APKINDEX.tar.gz'"
+# Indeks ulang semua paket, tanpa versi lama yang baru saja dihapus.
+index
 chown -R "${OUT_UID:-0}" "$OUT"
 ls -la "$DEST"

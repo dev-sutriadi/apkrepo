@@ -1,0 +1,62 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+# Alpine tidak membangun Tesseract untuk armhf (arch="all !armhf !x86"), jadi dibangun di sini
+# untuk Ruztpi Scan. Hanya mesin LSTM dan data "fast" Indonesia dan Inggris, tanpa OpenMP
+# (Pi 1 berinti tunggal).
+pkgname=tesseract-ocr
+pkgver=5.5.1
+pkgrel=0
+_td=4.1.0-2
+pkgdesc="Mesin OCR Tesseract dengan data bahasa Indonesia dan Inggris"
+url="https://github.com/tesseract-ocr/tesseract"
+arch="armhf"
+license="Apache-2.0"
+makedepends="autoconf automake libtool pkgconf linux-headers leptonica-dev binutils zstd"
+options="net !check"
+_deb=https://archive.ubuntu.com/ubuntu/pool/universe/t/tesseract-lang
+source="$pkgname-$pkgver.tar.gz::https://github.com/tesseract-ocr/tesseract/archive/$pkgver.tar.gz
+	$_deb/tesseract-ocr-eng_${_td}_all.deb
+	$_deb/tesseract-ocr-ind_${_td}_all.deb
+	"
+builddir="$srcdir/tesseract-$pkgver"
+
+unpack() {
+	default_unpack
+	local lang
+	for lang in eng ind; do
+		mkdir -p "$srcdir/deb"
+		ar p "$srcdir/tesseract-ocr-${lang}_${_td}_all.deb" data.tar.zst | zstd -d | tar -x -C "$srcdir/deb"
+	done
+}
+
+prepare() {
+	default_prepare
+	./autogen.sh
+}
+
+build() {
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--disable-static \
+		--disable-openmp \
+		--disable-legacy \
+		--disable-graphics \
+		--disable-doc \
+		--without-curl \
+		--without-archive
+	make
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+	rm -rf "$pkgdir"/usr/include "$pkgdir"/usr/lib/pkgconfig "$pkgdir"/usr/lib/*.la
+	install -Dm644 "$srcdir"/deb/usr/share/tesseract-ocr/*/tessdata/*.traineddata \
+		-t "$pkgdir"/usr/share/tessdata/
+}
+sha512sums="
+37c9cc2ac1bcd26b783f76a0cd8ef266d2dd54746c73d983202d150bf885b50fd32d9f1745d1df65f4cddccd9fc24b1b871e8dea8dcba3454a27363297423cdd  tesseract-ocr-5.5.1.tar.gz
+a25fa08fb1877681440a7016fab41fcc27397fbe911d2e81758719fd55d8d2fb346a42279c2543c918bc7ca7c4cfd51b8a276cc3f07ad0108d9e0aae192cee9c  tesseract-ocr-eng_4.1.0-2_all.deb
+8a7cbf75ba02ef3b44b9c471e5be1d2c25607ed05c4b3901ed42bb21bc344e968cb2954ddb09d93d09726019a86492771dadb4a5a64cadfc1a03f4c67568bbe6  tesseract-ocr-ind_4.1.0-2_all.deb
+"
