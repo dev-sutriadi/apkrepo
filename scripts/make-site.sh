@@ -16,7 +16,7 @@ KEY=$(basename keys/*.rsa.pub)
 <style>body{font-family:sans-serif;max-width:46em;margin:2em auto;padding:0 1em}pre{background:#eee;padding:.6em;overflow:auto}</style>
 </head><body>
 <h1>apkrepo.sutriadi.com</h1>
-<p>Repositori paket Alpine Linux $VER (armhf, Raspberry Pi 1) untuk aplikasi oldraspi.</p>
+<p>Repositori paket Alpine Linux $VER (armhf, Raspberry Pi 1) untuk Ruztpi OS.</p>
 <pre>sudo wget -O /etc/apk/keys/$KEY https://apkrepo.sutriadi.com/$KEY
 echo https://apkrepo.sutriadi.com/v$VER/main | sudo tee -a /etc/apk/repositories
 sudo apk update
