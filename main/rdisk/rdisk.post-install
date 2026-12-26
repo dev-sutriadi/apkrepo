@@ -1,0 +1,4 @@
+#!/bin/sh
+# The service does nothing unless a check was asked for.
+rc-update add rdisk-scandisk boot >/dev/null 2>&1
+exit 0

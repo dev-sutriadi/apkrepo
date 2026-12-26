@@ -1,13 +1,14 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rdisk
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=0
-_commit=bb9e1e5950dd17d1132f984341951bdca70873a7
-pkgdesc="Ruztpi Disk: pasang, lepas, partisi, dan format USB (X11, render CPU)"
+_commit=1e994d46f3e7e4d184e761d397980e2f34ba787f
+pkgdesc="Ruztpi Disk: pasang, lepas, partisi, format, dan periksa disk (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-diskman"
 arch="armhf"
 license="MIT"
-depends="font-dejavu cmd:sudo sfdisk dosfstools exfatprogs e2fsprogs"
+depends="font-dejavu cmd:sudo sfdisk dosfstools exfatprogs e2fsprogs openrc"
+install="$pkgname.post-install $pkgname.post-upgrade"
 makedepends="cargo"
 options="net !check"
 source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-diskman/archive/$_commit.tar.gz"
@@ -24,6 +25,7 @@ build() {
 
 package() {
 	install -Dm755 target/release/rdisk -t "$pkgdir"/usr/bin/
+	install -Dm755 packaging/rdisk-scandisk.initd "$pkgdir"/etc/init.d/rdisk-scandisk
 	install -Dm644 packaging/rdisk.desktop -t "$pkgdir"/usr/share/applications/
 	for _s in 16 32 48; do
 		install -Dm644 assets/disk-$_s.png \
