@@ -1,0 +1,35 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rscan
+pkgver=0.1.0
+pkgrel=0
+_commit=3000e7f6beaf959ee1e883c113dfe91059325ba9
+pkgdesc="Ruztpi Scanner: pindai dokumen ke PDF dengan OCR (X11)"
+url="https://github.com/dev-sutriadi/oldraspi-scanner"
+arch="armhf"
+license="MIT"
+depends="font-dejavu sane-utils sane-backend-epsonds sane-airscan tesseract-ocr"
+makedepends="cargo"
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-scanner/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-scanner-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --locked
+}
+
+build() {
+	cargo build --frozen --release
+}
+
+package() {
+	install -Dm755 target/release/rscan -t "$pkgdir"/usr/bin/
+	install -Dm644 packaging/rscan.desktop -t "$pkgdir"/usr/share/applications/
+	for _s in 16 32 48; do
+		install -Dm644 assets/ruztpi-scanner-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-scanner.png
+	done
+	# Ikon menu Start rdesk.
+	install -Dm644 assets/icon-16.argb "$pkgdir"/usr/share/rdesk/icons/ruztpi-scanner.argb
+}
+sha512sums=""
