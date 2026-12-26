@@ -1,0 +1,35 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rshare
+pkgver=0.1.0
+pkgrel=0
+_commit=7483b863648e88cca527a01cf4886eb3f3b26d0f
+pkgdesc="Ruztpi Berbagi: berbagi folder lewat browser dan Samba (X11)"
+url="https://github.com/dev-sutriadi/oldraspi-share"
+arch="armhf"
+license="MIT"
+depends="font-dejavu cmd:sudo"
+makedepends="cargo"
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-share/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-share-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --locked
+}
+
+build() {
+	cargo build --frozen --release
+}
+
+package() {
+	install -Dm755 target/release/rshare -t "$pkgdir"/usr/bin/
+	install -Dm644 packaging/rshare.desktop -t "$pkgdir"/usr/share/applications/
+	for _s in 16 32 48; do
+		install -Dm644 assets/ruztpi-share-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-share.png
+	done
+	# Ikon menu Start rdesk.
+	install -Dm644 assets/icon-16.argb "$pkgdir"/usr/share/rdesk/icons/ruztpi-share.argb
+}
+sha512sums=""
