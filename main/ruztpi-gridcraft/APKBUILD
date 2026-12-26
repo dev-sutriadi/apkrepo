@@ -1,6 +1,6 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=ruztpi-gridcraft
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=0
 pkgdesc="Ruztpi GridCraft: lembar kerja bergaya Office 98 untuk Raspberry Pi 1 (X11)"
 url="https://github.com/isutriadi/gridcraft-lite"
@@ -33,7 +33,7 @@ package() {
 	done
 }
 sha512sums="
-021508576e35fcbdbe4cb347d6a4c349e321c941b63ce2edb3251730c339f21bd784508bcbcc56f967119f58792d93b7f255212ea8284fa9ce36bf899fb7dcd6  ruztpi-gridcraft-0.3.0
+dcdb8ab841a578187ee1cac6926b5a0afd429424368b97e93c48ea2e9a1c912c1c1d28e7f67f0d6950bbf5c5c34aabc294a6c613df781545d0f5e17fcfd1d787  ruztpi-gridcraft-0.4.0
 8b3600424cf961470667c260427ff2a268b7cd74771f4ab611292956eebaa3023684f9639636111e8976f7dd6a7d6af8e4da4e2ed8d01a60cd73accdb15e1ca8  ruztpi-gridcraft.desktop
 22448376027f479a1ace18f80125c3b401ec15e988077835e49b4292b16c1dff52a6d8be2536ddfb03cdaa390febc6b34acd57ee98d3df947d9569d0eaf862a2  ruztpi-gridcraft.argb
 4945236f1779e935f5ac56fe971027055f88294e4ac0abe680a36c33fcc8754e459dbdc5e47aa5f24a4995ca67c480645aa37b1d8c603f964d594a5ffc557115  ruztpi-gridcraft-16.png
