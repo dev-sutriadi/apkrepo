@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rpaint
-pkgver=0.11.0
+pkgver=0.12.0
 pkgrel=0
-_commit=2e9044bb93afafc730ec4df84ab952a11684d261
+_commit=18d7b5b995ded0459c940e41f699b1a7710c0313
 pkgdesc="Ruztpi Paint: menggambar piksel dan screenshot untuk Raspberry Pi 1 (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-paint"
 arch="armhf"
