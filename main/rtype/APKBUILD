@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rtype
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=0
-_commit=661c763578d39506135d4df732ab9dbda8e7d1fa
+_commit=38705ede4e746c3b65b8b8bbaa6a2ed3b50fba31
 pkgdesc="Ruztpi Typing: belajar mengetik sepuluh jari, dengan permainan dan rekor (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-rtype"
 arch="armhf"
