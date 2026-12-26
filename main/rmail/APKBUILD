@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rmail
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=0
-_commit=958b747eb92ff2729e7f32f37a676dc1b5cc30c2
+_commit=b0ff15c78a072a874bdc47e2fba9c1e8a831e317
 pkgdesc="Ruztpi Mail: klien email IMAP dan SMTP untuk Raspberry Pi 1 (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-mailclient"
 arch="armhf"
