@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rcontrol
-pkgver=0.10.0
+pkgver=0.11.0
 pkgrel=0
-_commit=9fee946ed89ab7ec00a81243418423c7dd1c27a7
+_commit=110b9b6ff9f7f5e6891fbe3df670dc3db16bc494
 pkgdesc="Ruztpi Control Panel: control Panel ringan untuk Raspberry Pi 1 (X11, render CPU)"
 url="https://github.com/dev-sutriadi/oldraspi-cpanel"
 arch="armhf"
