@@ -1,0 +1,26 @@
+/* XPM */
+static const char *const ruztpi_education[] = {
+"16 16 6 1",
+". c None",
+"N c #102D78",
+"W c #FFFFFF",
+"B c #77A8CF",
+"R c #DA342B",
+"G c #FFCB43",
+"................",
+"................",
+"..NNNN....NNNN..",
+".NWWWWNNNNWWWWN.",
+"NNWWWWWWWWWRWWNN",
+"NGWBBBWWBWWRWWGN",
+"NGWWWWBWBWWRWWGN",
+"NGWBBBWWBWWRWWGN",
+"NGWWWWBWBWWBWWGN",
+"NGWBBBWWBBBWWWGN",
+"NGWWWWBWBWWWWWGN",
+"NGNNNNWWWWNNNNGN",
+"NGGGGGNNNNGGGGGN",
+"NNNNNNNGGNNNNNNN",
+".......NN.......",
+"................"
+};

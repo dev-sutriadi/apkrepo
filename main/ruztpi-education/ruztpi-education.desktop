@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Ruztpi Education
+Comment=Pusat belajar matematika, bahasa, geografi, sains dan logika
+Comment[en]=Practice mathematics, languages, geography, science and logic
+Exec=ruztpi-education
+Icon=ruztpi-education
+Terminal=false
+Categories=Education;

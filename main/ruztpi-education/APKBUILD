@@ -1,0 +1,43 @@
+# Ruztpi Education v0.1.0, GitHub Release built before APK publication.
+pkgname=ruztpi-education
+pkgver=0.1.0
+pkgrel=0
+_commit=5ab75f8d3ab3ff819e57a262eb7e3cc3c0388f20
+pkgdesc="Ruztpi Education - lima aplikasi belajar luring dalam satu peluncur X11"
+url="https://github.com/dev-sutriadi/oldraspi-education"
+arch="armhf"
+# Upstream v0.1.0 has no declared SPDX license.
+license="LicenseRef-Unspecified"
+depends="font-dejavu"
+makedepends="cairo-dev libx11-dev pkgconf"
+source="$pkgname-$_commit.tar.gz::$url/archive/$_commit.tar.gz
+	ruztpi-education.desktop
+	ruztpi-education.argb
+	ruztpi-education.xpm
+	"
+builddir="$srcdir/oldraspi-education-$_commit"
+
+build() {
+	test "$(cat VERSION)" = "$pkgver"
+	make CFLAGS="$CFLAGS -Os -march=armv6 -marm -mfpu=vfp -mfloat-abi=hard"
+}
+
+check() {
+	make test
+	test "$(./ruztpi-education --version)" = "$pkgver"
+	test "$(./ruztpi-education --list | wc -l)" -eq 5
+}
+
+package() {
+	install -Dm755 ruztpi-education "$pkgdir"/usr/bin/ruztpi-education
+	install -Dm644 "$srcdir"/ruztpi-education.desktop -t "$pkgdir"/usr/share/applications/
+	install -Dm644 "$srcdir"/ruztpi-education.argb -t "$pkgdir"/usr/share/rdesk/icons/
+	install -Dm644 "$srcdir"/ruztpi-education.xpm -t "$pkgdir"/usr/share/pixmaps/
+}
+
+sha512sums="
+50bd654fd65f2b8d3f453687be25c75e1081d43c4f03f525755f2473f195f577a2189f9fa54a9b0ad1a635b9a8217c835d0280bafa20793c46aafabce188643e  ruztpi-education-5ab75f8d3ab3ff819e57a262eb7e3cc3c0388f20.tar.gz
+ff8b4d27077f07e5d9b2dd1165ce8471bd9d51dcc33b9bb2f9610d037a78bdf2444fc3e137cd975339858534327b24bfc8e02c3050e57059588a6303b11a8be9  ruztpi-education.desktop
+39efec0edcb4d420bf455e79dc0237cd02bb3dc008457bd1c7b75c72fecd5d6bc2a057ccd72fe7e4ef1c563f5084a63f7a9fd2f00c0d4e17f7abe2cfeca1bde6  ruztpi-education.argb
+3df11039ee9cbd4e635ae08502636b7c0fa742b894a6842358db52db8caff448e14ff78aa8e520a4b95f419feb7dc556c281ad872ecccc79f03707e518922ef5  ruztpi-education.xpm
+"
