@@ -1,0 +1,38 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rquran
+pkgver=0.1.0
+pkgrel=0
+_commit=fea8cb0fdc3ce6e2f0a17c527ba5ca064000db95
+pkgdesc="Ruztpi Al-Qur'an: baca Al-Qur'an dengan terjemahan (X11)"
+url="https://github.com/dev-sutriadi/oldraspi-quran"
+arch="armhf"
+license="MIT AND CC-BY-3.0 AND OFL-1.1"
+depends="font-dejavu"
+makedepends="cargo"
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-quran/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-quran-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --locked
+}
+
+build() {
+	cargo build --frozen --release
+}
+
+package() {
+	install -Dm755 target/release/rquran "$pkgdir"/usr/bin/rquran
+	install -Dm644 packaging/rquran.desktop -t "$pkgdir"/usr/share/applications/
+	install -Dm644 assets/icon-16.argb "$pkgdir"/usr/share/rdesk/icons/ruztpi-quran.argb
+	for _s in 16 32 48; do
+		install -Dm644 assets/ruztpi-quran-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-quran.png
+	done
+	# Juga dipasang sebagai huruf sistem, agar ayat yang ditempel di WordCraft dan
+	# DeckCraft tampil lengkap dengan tandanya.
+	install -Dm644 assets/AmiriQuran-Regular.ttf -t "$pkgdir"/usr/share/fonts/amiri-quran/
+	install -Dm644 assets/AmiriQuran-OFL.txt -t "$pkgdir"/usr/share/licenses/$pkgname/
+}
+sha512sums=""
