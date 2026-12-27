@@ -1,12 +1,13 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=redu
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=0
-_commit=f595a0c6297ab98b087899030a32adf6c5f5d27e
+_commit=db36f636c6b258a82f185e7d652fab6ca78404fe
 pkgdesc="Ruztpi Edu: permainan belajar anak (berhitung, kartu pasangan, membaca jam)"
 url="https://github.com/dev-sutriadi/oldraspi-edutainment"
 arch="armhf"
 license="MIT"
+depends="font-dejavu"
 makedepends="cargo"
 options="net !check"
 source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-edutainment/archive/$_commit.tar.gz"
@@ -32,5 +33,5 @@ package() {
 	install -Dm644 assets/icon-16.argb "$pkgdir"/usr/share/rdesk/icons/ruztpi-edu.argb
 }
 sha512sums="
-d42dc3a924a11fcfc55b20664814c9f9ea8b317a39bb192190e05b9ae50f860f60a7e547ea2222602249b5259771b3dfa814787bb456d5c79a41610890c85aca  redu-f595a0c6297ab98b087899030a32adf6c5f5d27e.tar.gz
+59e6bc86d1db125dee29b3b1f7b4d5b01da01c818cdff7bb1b31bafab933198d60473fbe04b3b5a827c9e27b74dfbfa248f193405b549d60c292b6150d340484  redu-db36f636c6b258a82f185e7d652fab6ca78404fe.tar.gz
 "
