@@ -1,8 +1,8 @@
-# Ruztpi Education v0.2.0, GitHub Release built before APK publication.
+# Ruztpi Education v0.3.0, GitHub Release built before APK publication.
 pkgname=ruztpi-education
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=0
-_commit=536a58b821540178cf79b7ab714698033984833b
+_commit=c98323324e144ea9475ea189747b14e96e2177cd
 pkgdesc="Ruztpi Education - lima aplikasi belajar luring dalam satu peluncur X11"
 url="https://github.com/dev-sutriadi/oldraspi-education"
 arch="armhf"
@@ -32,7 +32,7 @@ package() {
 	local share="$pkgdir/usr/share/$pkgname"
 	install -Dm644 assets/kalzium/school.rgb565 assets/kalzium/school.tar.gz -t "$share/assets/kalzium/"
 	install -Dm644 tools/render.c tools/school.py -t "$share/tools/"
-	install -Dm644 docs/aset-kde.md docs/kalzium.sha256 -t "$share/docs/"
+	install -Dm644 docs/kimia.md docs/aset-kde.md docs/kalzium.sha256 -t "$share/docs/"
 	install -Dm644 docs/NOTICE-Kalzium.txt docs/GPL-2.0.txt -t "$pkgdir/usr/share/licenses/$pkgname/"
 	install -Dm755 ruztpi-education "$pkgdir"/usr/bin/ruztpi-education
 	install -Dm644 "$srcdir"/ruztpi-education.desktop -t "$pkgdir"/usr/share/applications/
@@ -41,7 +41,7 @@ package() {
 }
 
 sha512sums="
-c6b99be03ed3dbfac740dac4e2c16b8e1b63175ade0063e03b7ffe06e1e47beb3dabeef68721b5e13b7e21548d1c5d6e7d956e5c4f96fef6d26269fa2e84f877  ruztpi-education-536a58b821540178cf79b7ab714698033984833b.tar.gz
+7d69bdad72137bbe03dfb4271be33030f7b9a63c0a78ef2636c1ff5ea933d8cc3c419930771ae5007124d4cd084413c917dc4b754e5161c9a71a7bb4b5f4b6ae  ruztpi-education-c98323324e144ea9475ea189747b14e96e2177cd.tar.gz
 ff8b4d27077f07e5d9b2dd1165ce8471bd9d51dcc33b9bb2f9610d037a78bdf2444fc3e137cd975339858534327b24bfc8e02c3050e57059588a6303b11a8be9  ruztpi-education.desktop
 39efec0edcb4d420bf455e79dc0237cd02bb3dc008457bd1c7b75c72fecd5d6bc2a057ccd72fe7e4ef1c563f5084a63f7a9fd2f00c0d4e17f7abe2cfeca1bde6  ruztpi-education.argb
 3df11039ee9cbd4e635ae08502636b7c0fa742b894a6842358db52db8caff448e14ff78aa8e520a4b95f419feb7dc556c281ad872ecccc79f03707e518922ef5  ruztpi-education.xpm
