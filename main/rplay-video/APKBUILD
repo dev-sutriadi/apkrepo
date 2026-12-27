@@ -1,0 +1,15 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rplay-video
+pkgver=1.0.0
+pkgrel=0
+pkgdesc="Ruztpi Player: tambahan untuk video MP4 dan YouTube"
+url="https://github.com/dev-sutriadi/oldraspi-mediaplayer"
+arch="armhf"
+license="MIT"
+# GStreamer untuk video MP4, yt-dlp dan ffmpeg untuk YouTube.
+depends="gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-libav yt-dlp ffmpeg"
+options="!check"
+
+package() {
+	mkdir -p "$pkgdir"
+}
