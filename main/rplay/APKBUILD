@@ -1,13 +1,15 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rplay
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=0
-_commit=9f90fc0afee9abc014f8a8c3594ae9eeaec75b61
-pkgdesc="Ruztpi Player: pemutar musik MP3 dan Ogg Vorbis untuk Raspberry Pi 1 (X11)"
+_commit=e6fbc9d0086e7b3e8e78fa4264fb2159447a5ba0
+pkgdesc="Ruztpi Player: pemutar musik dan video, juga YouTube, untuk Raspberry Pi 1 (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-mediaplayer"
 arch="armhf"
 license="MIT"
-depends="alsa-utils font-dejavu"
+# GStreamer untuk video MP4, yt-dlp dan ffmpeg untuk YouTube.
+depends="alsa-utils font-dejavu gstreamer gst-plugins-base gst-plugins-good
+	gst-plugins-bad gst-libav yt-dlp ffmpeg"
 makedepends="cargo mpg123-dev libvorbis-dev"
 options="net !check"
 source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-mediaplayer/archive/$_commit.tar.gz"
