@@ -77,3 +77,21 @@ jobs:
     steps:
       - id: deploy-pages
         uses: actions/deploy-pages@v4
+
+  # Situs sudah terbit: hapus artefak github-pages run ini. Bila deploy gagal, artefaknya
+  # dibiarkan sehari (retention-days) supaya job deploy bisa diulang.
+  cleanup:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Hapus artefak run ini
+        run: |
+          ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[].id')
+          for id in $ids; do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
+          done
