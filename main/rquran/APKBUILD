@@ -1,13 +1,13 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rquran
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=0
-_commit=fea8cb0fdc3ce6e2f0a17c527ba5ca064000db95
-pkgdesc="Ruztpi Al-Qur'an: baca Al-Qur'an dengan terjemahan (X11)"
+_commit=418e66c7391a581c3471c137ca7b0a8f321a3261
+pkgdesc="Ruztpi Al-Qur'an: teks, terjemahan, halaman mushaf, dan murattal (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-quran"
 arch="armhf"
 license="MIT AND CC-BY-3.0 AND OFL-1.1"
-depends="font-dejavu"
+depends="font-dejavu curl mpg123"
 makedepends="cargo"
 options="net !check"
 source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-quran/archive/$_commit.tar.gz"
