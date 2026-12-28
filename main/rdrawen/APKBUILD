@@ -1,8 +1,8 @@
-# Ruztpi Drawen, v0.1.0, source commit ca0dc6f8e012aafffd266e2d90cb2bfd9582b7d3
+# Ruztpi Drawen, v0.2.0, source commit e9536f6260a71cc0b6f5f00d8df780b103219b38
 pkgname=rdrawen
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=0
-pkgdesc="Ruztpi Drawen - papan tulis vektor untuk pena XInput 2 dan mouse"
+pkgdesc="Ruztpi Drawen - papan tulis vektor dengan stabilo untuk pena XInput 2 dan mouse"
 url="https://github.com/dev-sutriadi/oldraspi-drawen"
 arch="armhf"
 license="LicenseRef-Unspecified"
@@ -15,6 +15,7 @@ check() {
 	test "$(./rdrawen --version)" = "Ruztpi Drawen $pkgver"
 	test "$(wc -c < ruztpi-drawen.argb)" -eq 1024
 	test -s siklus-air.rdrawen
+	test -s stabilo.rdrawen
 }
 
 package() {
@@ -22,9 +23,9 @@ package() {
 	install -Dm644 rdrawen.desktop -t "$pkgdir"/usr/share/applications/
 	install -Dm644 ruztpi-drawen.argb -t "$pkgdir"/usr/share/rdesk/icons/
 	install -Dm644 ruztpi-drawen.xpm -t "$pkgdir"/usr/share/pixmaps/
-	install -Dm644 siklus-air.rdrawen README.md -t "$pkgdir"/usr/share/rdrawen/
+	install -Dm644 siklus-air.rdrawen stabilo.rdrawen README.md -t "$pkgdir"/usr/share/rdrawen/
 }
 
 sha512sums="
-7bab9fa7b25ef0411623c217407eeae066fc1101c7b54acda0d1a945ebd0445d5689d493b22897d12ef026fd0c6dd8afed3f6695dbbc6baf5c9ea6a321e2cd19  rdrawen-0.1.0-armv6.tar.gz
+b8bb986d9d329e524b19f4b1bc6c82adc6c423e13c7a76ccca2f15b688bdf62ee1f5c4fdf6574b1e2954220cd3e0081ada8872374ae2d3461952cc27a69da2dc  rdrawen-0.2.0-armv6.tar.gz
 "
