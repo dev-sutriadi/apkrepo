@@ -1,6 +1,6 @@
-# Ruztpi Drawen, v0.5.0, source commit a56c3a5ae0bffdc4b9f79862c8a1a4020f013346
+# Ruztpi Drawen, v0.5.1, source commit 1d47b79dda6703f6d5a4e3c73e15f26419b87805
 pkgname=rdrawen
-pkgver=0.5.0
+pkgver=0.5.1
 pkgrel=0
 pkgdesc="Ruztpi Drawen - papan tulis vektor dengan stabilo dan ember untuk pena XInput 2 dan mouse"
 url="https://github.com/dev-sutriadi/oldraspi-drawen"
@@ -27,5 +27,5 @@ package() {
 }
 
 sha512sums="
-a93408412e65d1559be12b9ed9a2a3eb66e1b4888ffb1df58eaba676e906c991e9a0b12d6e6e471aeedb0617b8f663d48278a5657c5614a79d762037b6708a5b  rdrawen-0.5.0-armv6.tar.gz
+81fade73abf60adcf44cf53ed48cfa98f74e875c302ca5257b41ce3ebf66a4eaf1b62fdcc54de950d05031a174125df79e3f3bcea14daad15d43343d0bc0f362  rdrawen-0.5.1-armv6.tar.gz
 "
