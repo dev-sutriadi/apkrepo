@@ -14,6 +14,7 @@ berisi aplikasi ringan yang kita bangun sendiri. Dilayani sebagai situs statis l
 | `rterm` | Ruztpi Terminal | [oldraspi-terminal](https://github.com/dev-sutriadi/oldraspi-terminal) |
 | `rpad` | Ruztpi Text Editor | [oldraspi-text-editor](https://github.com/dev-sutriadi/oldraspi-text-editor) |
 | `rpv` | Ruztpi Picture Viewer | [oldraspi-picviewer](https://github.com/dev-sutriadi/oldraspi-picviewer) |
+| `rdrawen` | Ruztpi Drawen, papan tulis vektor dengan dukungan pena XInput 2 | [oldraspi-drawen](https://github.com/dev-sutriadi/oldraspi-drawen) |
 | `rpaint` | Ruztpi Paint: gambar piksel dan screenshot | [oldraspi-paint](https://github.com/dev-sutriadi/oldraspi-paint) |
 | `rbrowse` | Ruztpi Browser | [oldraspi-browser-mini](https://github.com/dev-sutriadi/oldraspi-browser-mini) |
 | `rsol` | Ruztpi Solitaire (Klondike & FreeCell) | [oldraspi-solitaire](https://github.com/dev-sutriadi/oldraspi-solitaire) |
