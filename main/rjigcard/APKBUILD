@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rjigcard
-pkgver=0.4.0
+pkgver=0.5.0
 pkgrel=0
-_commit=aac8ede3d960536c62e549e3c7f766366363c6d9
+_commit=558aee18cef982d2caf60c6abccf7fd6663926fc
 pkgdesc="Ruztpi JigCard: susun kartu bergambar untuk Raspberry Pi 1 (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-jigcard"
 arch="armhf"
@@ -29,5 +29,10 @@ check() {
 package() {
 	install -Dm755 target/release/rjigcard -t "$pkgdir"/usr/bin/
 	install -Dm644 rjigcard.desktop -t "$pkgdir"/usr/share/applications/
+	for _s in 16 32 48; do
+		install -Dm644 assets/ruztpi-jigcard-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-jigcard.png
+	done
+	install -Dm644 assets/icon-16.argb "$pkgdir"/usr/share/rdesk/icons/ruztpi-jigcard.argb
 }
 sha512sums=""
