@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rjigcard
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=0
-_commit=64d55970a71efb6914cc8b81f1b0c49dbb3b4fbe
+_commit=c78d79c4699db9b9a9e1ec093fc0f2e8bf5043ed
 pkgdesc="Ruztpi JigCard: susun kartu bergambar untuk Raspberry Pi 1 (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-jigcard"
 arch="armhf"
