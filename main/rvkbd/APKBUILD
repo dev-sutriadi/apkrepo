@@ -1,0 +1,37 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rvkbd
+pkgver=0.1.0
+pkgrel=0
+# Tag v0.1.0
+_commit=65ac03867f4e6e166f8e44f7f72a13959755320d
+pkgdesc="Ruztpi Virtual Keyboard: keyboard di layar untuk Raspberry Pi 1 (X11)"
+url="https://github.com/dev-sutriadi/oldraspi-vkeyboard"
+arch="armhf"
+license="MIT"
+# Tanpa crate dan tanpa berkas font saat berjalan; libgcc dan musl terlacak otomatis (so:).
+depends=""
+makedepends="cargo"
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-vkeyboard/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-vkeyboard-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --locked
+}
+
+build() {
+	cargo build --frozen --release
+}
+
+package() {
+	install -Dm755 target/release/rvkbd "$pkgdir"/usr/bin/rvkbd
+	install -Dm644 assets/rvkbd.desktop "$pkgdir"/usr/share/applications/rvkbd.desktop
+	for _s in 16 32 48; do
+		install -Dm644 assets/ruztpi-vkeyboard-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-vkeyboard.png
+	done
+	# Ikon menu Start rdesk 0.5.0 ke atas.
+	install -Dm644 assets/icon-16.argb "$pkgdir"/usr/share/rdesk/icons/ruztpi-vkeyboard.argb
+}
+sha512sums=""
