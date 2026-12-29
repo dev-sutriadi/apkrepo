@@ -1,0 +1,33 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rjigcard
+pkgver=0.1.0
+pkgrel=0
+_commit=1e541c2e9c6050ab074ec663c85b1cf4854d7693
+pkgdesc="Ruztpi JigCard: susun kartu bergambar untuk Raspberry Pi 1 (X11)"
+url="https://github.com/dev-sutriadi/oldraspi-jigcard"
+arch="armhf"
+license="MIT"
+makedepends="cargo libx11-dev"
+# "net" diperlukan untuk cargo fetch.
+options="net"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-jigcard/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-jigcard-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --locked
+}
+
+build() {
+	cargo build --frozen --release
+}
+
+check() {
+	cargo test --frozen --release
+}
+
+package() {
+	install -Dm755 target/release/rjigcard -t "$pkgdir"/usr/bin/
+	install -Dm644 rjigcard.desktop -t "$pkgdir"/usr/share/applications/
+}
+sha512sums=""
