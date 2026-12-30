@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rplay
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=0
-_commit=a5e22d4c522ffc90c1ce22ec05cce27795987150
+_commit=98ff10fd0ebf2292fe5c711554e34a2ebbf391d7
 pkgdesc="Ruztpi Player: pemutar musik dan video, juga YouTube, untuk Raspberry Pi 1 (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-mediaplayer"
 arch="armhf"
