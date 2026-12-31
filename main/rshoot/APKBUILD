@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rshoot
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=0
-_commit=a4fb6c0675f7fc657ff6e299e0322c78f4029044
+_commit=6ccd4d7bf13e1cee3644c6213cf8baae5c3c6032
 pkgdesc="Ruztpi Shoot: tembak hewan berbisa 2D, pena atau mouse (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-fpshoot"
 arch="armhf"
