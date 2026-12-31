@@ -1,11 +1,12 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rangkasa
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=0
-_commit=a5d9bb8b8741f5462db03e813a582db868450190
+_commit=30af76d1f66cc9b2dcb7b578b688df4d01f2109e
 pkgdesc="Ruztpi Angkasa: tembak pesawat menyamping dengan hanggar upgrade (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-fpshoot"
 arch="armhf"
+depends="alsa-utils"
 license="MIT"
 makedepends="cargo"
 # "net" diperlukan untuk cargo fetch.
