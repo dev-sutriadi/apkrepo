@@ -35,6 +35,7 @@ berisi aplikasi ringan yang kita bangun sendiri. Dilayani sebagai situs statis l
 | `rarena` | Ruztpi Arena: latihan mouse dan keyboard bergaya FPS | [oldraspi-fpshoot](https://github.com/dev-sutriadi/oldraspi-fpshoot) |
 | `rshoot` | Ruztpi Shoot: tembak hewan berbisa 2D, dengan pena atau mouse | [oldraspi-fpshoot](https://github.com/dev-sutriadi/oldraspi-fpshoot) |
 | `rangkasa` | Ruztpi Angkasa: tembak pesawat menyamping dengan hanggar upgrade | [oldraspi-fpshoot](https://github.com/dev-sutriadi/oldraspi-fpshoot) |
+| `rlaga` | Ruztpi Laga: game fighting satu atau dua pemain | [oldraspi-fpshoot](https://github.com/dev-sutriadi/oldraspi-fpshoot) |
 | `rjigcard` | Ruztpi JigCard: susun kartu bergambar | [oldraspi-jigcard](https://github.com/dev-sutriadi/oldraspi-jigcard) |
 | `rshare` | Ruztpi Berbagi: berbagi folder lewat browser dan Samba | [oldraspi-share](https://github.com/dev-sutriadi/oldraspi-share) |
 | `rquran` | Ruztpi Al-Qur'an: teks Tanzil dan terjemahan QuranEnc, tanpa internet | [oldraspi-quran](https://github.com/dev-sutriadi/oldraspi-quran) |
@@ -54,7 +55,7 @@ echo https://apkrepo.sutriadi.com/v3.25/main | sudo tee -a /etc/apk/repositories
 
 # 3. Perbarui indeks dan pasang aplikasi
 sudo apk update
-sudo apk add rdesk rfm rcalc rcontrol rterm rpad rpv rpaint rbrowse rsol rblocks rmberry rpdf rclock rapk rmail rtask rdisk rplay ruztpi-wordcraft ruztpi-gridcraft ruztpi-deckcraft ruztpi-education rtype rarena rshare rquran rvkbd rjigcard rshoot rangkasa
+sudo apk add rdesk rfm rcalc rcontrol rterm rpad rpv rpaint rbrowse rsol rblocks rmberry rpdf rclock rapk rmail rtask rdisk rplay ruztpi-wordcraft ruztpi-gridcraft ruztpi-deckcraft ruztpi-education rtype rarena rshare rquran rvkbd rjigcard rshoot rangkasa rlaga
 ```
 
 Ganti `v3.25` dengan versi Alpine di Pi Anda (`cat /etc/alpine-release`) bila repo sudah menyediakan versi itu.
