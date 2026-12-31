@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rangkasa
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=0
-_commit=25689de2d977b677529efa0108d13fa902e8c128
+_commit=a5d9bb8b8741f5462db03e813a582db868450190
 pkgdesc="Ruztpi Angkasa: tembak pesawat menyamping dengan hanggar upgrade (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-fpshoot"
 arch="armhf"
