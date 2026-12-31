@@ -1,0 +1,39 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rangkasa
+pkgver=0.1.0
+pkgrel=0
+_commit=25689de2d977b677529efa0108d13fa902e8c128
+pkgdesc="Ruztpi Angkasa: tembak pesawat menyamping dengan hanggar upgrade (X11)"
+url="https://github.com/dev-sutriadi/oldraspi-fpshoot"
+arch="armhf"
+license="MIT"
+makedepends="cargo"
+# "net" diperlukan untuk cargo fetch.
+options="net"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-fpshoot/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-fpshoot-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --locked
+}
+
+build() {
+	cargo build --frozen --release -p rangkasa
+}
+
+check() {
+	cargo test --frozen --release -p rangkasa
+}
+
+package() {
+	install -Dm755 target/release/rangkasa -t "$pkgdir"/usr/bin/
+	install -Dm644 rangkasa/packaging/rangkasa.desktop -t "$pkgdir"/usr/share/applications/
+	for _s in 16 32 48; do
+		install -Dm644 rangkasa/assets/ruztpi-angkasa-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-angkasa.png
+	done
+	# Ikon menu Start rdesk.
+	install -Dm644 rangkasa/assets/icon-16.argb "$pkgdir"/usr/share/rdesk/icons/ruztpi-angkasa.argb
+}
+sha512sums=""
