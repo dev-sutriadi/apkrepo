@@ -1,0 +1,39 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rlaga
+pkgver=0.1.0
+pkgrel=0
+_commit=a019aa178cbf756a2384f93cfb5d25423823f7b2
+pkgdesc="Ruztpi Laga: game fighting satu atau dua pemain (X11)"
+url="https://github.com/dev-sutriadi/oldraspi-fpshoot"
+arch="armhf"
+license="MIT"
+makedepends="cargo"
+# "net" diperlukan untuk cargo fetch.
+options="net"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-fpshoot/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-fpshoot-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --locked
+}
+
+build() {
+	cargo build --frozen --release -p rlaga
+}
+
+check() {
+	cargo test --frozen --release -p rlaga
+}
+
+package() {
+	install -Dm755 target/release/rlaga -t "$pkgdir"/usr/bin/
+	install -Dm644 rlaga/packaging/rlaga.desktop -t "$pkgdir"/usr/share/applications/
+	for _s in 16 32 48; do
+		install -Dm644 rlaga/assets/ruztpi-laga-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-laga.png
+	done
+	# Ikon menu Start rdesk.
+	install -Dm644 rlaga/assets/icon-16.argb "$pkgdir"/usr/share/rdesk/icons/ruztpi-laga.argb
+}
+sha512sums=""
