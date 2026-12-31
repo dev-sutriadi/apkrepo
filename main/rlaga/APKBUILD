@@ -1,8 +1,8 @@
 # Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
 pkgname=rlaga
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=0
-_commit=ed419d31cfa255de7beb1ea340d444f3b3ace9b8
+_commit=4e0831492325f0fbf5813b00011d71a705042a23
 pkgdesc="Ruztpi Laga: game fighting satu atau dua pemain (X11)"
 url="https://github.com/dev-sutriadi/oldraspi-fpshoot"
 arch="armhf"
