@@ -1,0 +1,38 @@
+# Maintainer: sutriadi <1006133+sutriadi@users.noreply.github.com>
+pkgname=rgpio
+pkgver=0.1.0
+pkgrel=0
+_commit=d1ae2d057a754924a026baf92b906776ec451196
+pkgdesc="Ruztpi GPIO: coba LED, tombol, dan buzzer di breadboard (X11)"
+url="https://github.com/dev-sutriadi/oldraspi-gpio"
+arch="armhf"
+license="MIT"
+depends="font-dejavu"
+install="$pkgname.post-install $pkgname.post-upgrade"
+makedepends="cargo"
+options="net !check"
+source="$pkgname-$_commit.tar.gz::https://github.com/dev-sutriadi/oldraspi-gpio/archive/$_commit.tar.gz"
+builddir="$srcdir/oldraspi-gpio-$_commit"
+
+prepare() {
+	default_prepare
+	cargo fetch --locked
+}
+
+build() {
+	cargo build --frozen --release
+}
+
+package() {
+	install -Dm755 target/release/rgpio -t "$pkgdir"/usr/bin/
+	install -Dm644 packaging/rgpio.desktop -t "$pkgdir"/usr/share/applications/
+	# Akses /dev/gpiochip* untuk grup input.
+	install -Dm644 packaging/90-rgpio.rules -t "$pkgdir"/usr/lib/udev/rules.d/
+	for _s in 16 32 48; do
+		install -Dm644 assets/ruztpi-gpio-$_s.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_s}x$_s/apps/ruztpi-gpio.png
+	done
+	# Ikon menu Start rdesk.
+	install -Dm644 assets/icon-16.argb "$pkgdir"/usr/share/rdesk/icons/ruztpi-gpio.argb
+}
+sha512sums=""
