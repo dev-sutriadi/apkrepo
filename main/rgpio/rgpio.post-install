@@ -1,0 +1,4 @@
+#!/bin/sh
+# Apply the udev rule at once; on an image being built there is no udev to talk to.
+udevadm control --reload 2>/dev/null && udevadm trigger --subsystem-match=gpio 2>/dev/null
+exit 0
